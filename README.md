@@ -30,7 +30,7 @@
 
 ## Режимы запуска
 
-| Режим | Состав | Где проверяли |
+| Режим | Состав | Где проверено |
 | --- | --- | --- |
 | `core` | Личный кабинет, API, WAF, HAProxy, PostgreSQL, Redis и RabbitMQ | Mac ARM64, 8 ГБ |
 | `metrics` | Всё из `core`, а также Prometheus, экспортёры и Grafana | Mac ARM64, 8 ГБ |
