@@ -9,7 +9,6 @@ class ServerResponse(BaseModel):
     plan_id: int
     hostname: Optional[str] = None
     ip_address: Optional[str] = None
-    root_password: Optional[str] = None
     os: str
     status: str
     created_at: Optional[datetime] = None
@@ -24,3 +23,4 @@ class ActionResponse(BaseModel):
     action: str
     status: str
     message: str
+    new_password: Optional[str] = None

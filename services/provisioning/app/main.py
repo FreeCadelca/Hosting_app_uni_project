@@ -1,3 +1,4 @@
+from common import instrument
 import asyncio
 import logging
 from contextlib import asynccontextmanager
@@ -6,7 +7,9 @@ from fastapi import FastAPI
 
 from app.consumer import start_consumer
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelname)s: %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s [%(name)s] %(levelname)s: %(message)s"
+)
 logger = logging.getLogger(__name__)
 
 
@@ -29,3 +32,6 @@ app = FastAPI(title="Provisioning Service", lifespan=lifespan)
 @app.get("/health")
 async def health():
     return {"service": "provisioning", "status": "ok"}
+
+
+instrument(app)

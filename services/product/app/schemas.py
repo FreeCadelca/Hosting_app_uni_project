@@ -16,7 +16,7 @@ class PlanResponse(BaseModel):
         from_attributes = True
 
 
-class OrderCreate(BaseModel):
+class OrderCreate(BaseModel, extra="forbid"):
     plan_id: int
 
 

@@ -1,141 +1,85 @@
-import os
 import asyncio
 import secrets
-import string
-import logging
-from typing import List
+import time
 from datetime import datetime
-
-import jwt
+from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
-
-from app.database import get_db
+from app.database import get_db, async_session
 from app.models import Server
 from app.schemas import ServerResponse, ActionResponse
+from common import require, event
 
-logger = logging.getLogger(__name__)
-router = APIRouter()
-security = HTTPBearer()
-
-JWT_SECRET = os.environ["JWT_SECRET"]
-JWT_ALGORITHM = "HS256"
+router = APIRouter(prefix="/api/servers")
 
 
-async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
-    try:
-        payload = jwt.decode(credentials.credentials, JWT_SECRET, algorithms=[JWT_ALGORITHM])
-        return payload
-    except jwt.ExpiredSignatureError:
-        raise HTTPException(status_code=401, detail="Token expired")
-    except jwt.InvalidTokenError:
-        raise HTTPException(status_code=401, detail="Invalid token")
-
-
-def generate_password(length=12):
-    chars = string.ascii_letters + string.digits
-    return "".join(secrets.choice(chars) for _ in range(length))
-
-
-async def get_user_server(server_id: int, user_id: int, db: AsyncSession) -> Server:
-    result = await db.execute(select(Server).where(Server.id == server_id))
-    server = result.scalar_one_or_none()
+async def owned(db, sid, uid, lock=False):
+    query = select(Server).where(Server.id == sid)
+    server = await db.scalar(query.with_for_update() if lock else query)
     if not server:
-        raise HTTPException(status_code=404, detail="Server not found")
-    if server.user_id != user_id:
-        raise HTTPException(status_code=403, detail="Not your server")
+        raise HTTPException(404, "Unknown server")
+    if server.user_id != uid:
+        raise HTTPException(403, "Not your server")
     return server
 
 
-@router.get("/api/servers/", response_model=List[ServerResponse])
-async def list_servers(
-    current_user: dict = Depends(get_current_user),
-    db: AsyncSession = Depends(get_db),
-):
-    user_id = current_user["user_id"]
-    result = await db.execute(select(Server).where(Server.user_id == user_id))
-    servers = result.scalars().all()
-    return [ServerResponse.model_validate(s) for s in servers]
+@router.get("/", response_model=list[ServerResponse])
+async def servers(wait_for: int | None = None, uid=Depends(require("servers.read"))):
+    deadline = time.monotonic() + 20
+    while True:
+        async with async_session() as db:
+            if (
+                wait_for is None
+                or (await owned(db, wait_for, uid)).status
+                not in ("pending", "provisioning")
+                or time.monotonic() >= deadline
+            ):
+                return list(
+                    await db.scalars(
+                        select(Server)
+                        .where(Server.user_id == uid)
+                        .order_by(Server.id.desc())
+                    )
+                )
+        await asyncio.sleep(0.5)
 
 
-@router.post("/api/servers/{server_id}/reboot", response_model=ActionResponse)
-async def reboot_server(
-    server_id: int,
-    current_user: dict = Depends(get_current_user),
-    db: AsyncSession = Depends(get_db),
-):
-    user_id = current_user["user_id"]
-    server = await get_user_server(server_id, user_id, db)
-
-    server.status = "restarting"
-    server.updated_at = datetime.utcnow()
+@router.post("/{sid}/reset-password", response_model=ActionResponse)
+async def reset(sid: int, uid=Depends(require("servers.reset")), db=Depends(get_db)):
+    s = await owned(db, sid, uid, True)
+    if not s.ip_address or s.status not in ("active", "stopped"):
+        raise HTTPException(409, "Server not provisioned")
+    s.root_password = secrets.token_urlsafe(16)
+    s.updated_at = datetime.utcnow()
     await db.commit()
-    logger.info(f"Server {server_id} rebooting...")
-
-    await asyncio.sleep(2)
-
-    server.status = "active"
-    server.updated_at = datetime.utcnow()
-    await db.commit()
-    logger.info(f"Server {server_id} reboot complete")
-
-    return ActionResponse(server_id=server_id, action="reboot", status="active", message="Server rebooted successfully")
-
-
-@router.post("/api/servers/{server_id}/stop", response_model=ActionResponse)
-async def stop_server(
-    server_id: int,
-    current_user: dict = Depends(get_current_user),
-    db: AsyncSession = Depends(get_db),
-):
-    user_id = current_user["user_id"]
-    server = await get_user_server(server_id, user_id, db)
-
-    server.status = "stopped"
-    server.updated_at = datetime.utcnow()
-    await db.commit()
-    logger.info(f"Server {server_id} stopped")
-
-    return ActionResponse(server_id=server_id, action="stop", status="stopped", message="Server stopped")
-
-
-@router.post("/api/servers/{server_id}/start", response_model=ActionResponse)
-async def start_server(
-    server_id: int,
-    current_user: dict = Depends(get_current_user),
-    db: AsyncSession = Depends(get_db),
-):
-    user_id = current_user["user_id"]
-    server = await get_user_server(server_id, user_id, db)
-
-    server.status = "active"
-    server.updated_at = datetime.utcnow()
-    await db.commit()
-    logger.info(f"Server {server_id} started")
-
-    return ActionResponse(server_id=server_id, action="start", status="active", message="Server started")
-
-
-@router.post("/api/servers/{server_id}/reset-password", response_model=ActionResponse)
-async def reset_password(
-    server_id: int,
-    current_user: dict = Depends(get_current_user),
-    db: AsyncSession = Depends(get_db),
-):
-    user_id = current_user["user_id"]
-    server = await get_user_server(server_id, user_id, db)
-
-    new_password = generate_password()
-    server.root_password = new_password
-    server.updated_at = datetime.utcnow()
-    await db.commit()
-    logger.info(f"Server {server_id} password reset")
-
+    event("reset", server_id=sid)
     return ActionResponse(
-        server_id=server_id,
+        server_id=sid,
+        status=s.status,
         action="reset-password",
-        status=server.status,
-        message=f"Password reset. New password: {new_password}",
+        message="New password",
+        new_password=s.root_password,
+    )
+
+
+@router.post(
+    "/{sid}/{action}", response_model=ActionResponse, response_model_exclude_none=True
+)
+async def control(
+    sid: int,
+    action: Literal["start", "stop", "reboot"],
+    uid=Depends(require("servers.control")),
+    db=Depends(get_db),
+):
+    s = await owned(db, sid, uid, True)
+    if s.status != ("stopped" if action == "start" else "active"):
+        raise HTTPException(409, "Invalid state")
+    if action == "reboot":
+        await asyncio.sleep(2)
+    s.status = "stopped" if action == "stop" else "active"
+    s.updated_at = datetime.utcnow()
+    await db.commit()
+    event(action, server_id=sid)
+    return ActionResponse(
+        server_id=sid, status=s.status, action=action, message=f"Server {s.status}"
     )

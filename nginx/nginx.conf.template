@@ -1,0 +1,59 @@
+load_module modules/ngx_http_modsecurity_module.so;
+load_module modules/ngx_http_js_module.so;
+worker_processes 1;
+pid /tmp/nginx.pid;
+error_log /dev/stderr crit;
+events { worker_connections 1024; }
+http {
+    include /etc/nginx/mime.types;
+    server_tokens off;
+    js_import rate from /hosting/rate.js;
+    js_shared_dict_zone zone=requests:2M timeout=61s;
+    js_set $retry rate.check;
+    map $retry $wait { default $retry; error ""; }
+    geo $blocked { default 0; include /acl/deny.conf; }
+    map "$status:$blocked:$upstream_status:$request_method" $rule {
+        default "";
+        ~^429: rate_ip;
+        ~^503:0:: rate_error;
+        ~^403:1: acl;
+        ~^403:0::(?!GET$|POST$|HEAD$|PUT$|DELETE$) 11001;
+        ~^415:0:: 11002;
+        ~^403:0:: crs;
+    }
+    map $rule $action { default waf_block; "" access; rate_ip waf_rate; acl acl; }
+    log_format safe escape=json '{"component":"edge","pod":"$hostname","time":"$time_iso8601","level":"info","event":"$action","client_ip":"$remote_addr","request_id":"$request_id","method":"$request_method","path":"$uri","status":$status,"rule_id":"$rule"}';
+    access_log off;
+    ssl_certificate /tls/tls.crt;
+    ssl_certificate_key /tls/tls.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    server {
+        listen 8443 ssl;
+        access_log /dev/stdout safe;
+        modsecurity on;
+        modsecurity_rules_file /hosting/rules.conf;
+        add_header X-Request-ID $request_id always;
+        add_header Retry-After $wait always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Cache-Control no-store always;
+        if ($retry = error) { return 503; }
+        if ($retry != "") { return 429; }
+        if ($blocked) { return 403; }
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Request-ID $request_id;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_connect_timeout 2s;
+        proxy_read_timeout 27s;
+        proxy_next_upstream off;
+        proxy_intercept_errors off;
+        location = / { root /hosting; try_files /index.html =404; }
+        location /api/auth/ { proxy_pass http://auth:8000; }
+        location /api/products/ { proxy_pass http://haproxy:8080; }
+        location /api/payment/ { proxy_pass http://payment:8000; }
+        location /api/servers/ { proxy_pass http://management:8000; }
+        location / { return 404; }
+    }
+    server { listen 127.0.0.1:8081; location = /status { stub_status; } }
+    include /hosting/panels.conf;
+}

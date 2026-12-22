@@ -1,10 +1,17 @@
-from pydantic import BaseModel, field_validator
-from typing import Optional
+from pydantic import BaseModel, Field, field_validator
 from datetime import datetime
 
+CLIENT_RIGHTS = {
+    "orders.create",
+    "orders.pay",
+    "servers.read",
+    "servers.control",
+    "servers.reset",
+}
 
-class Credentials(BaseModel):
-    email: str
+
+class Credentials(BaseModel, extra="forbid"):
+    email: str = Field(max_length=255, pattern=r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
     password: str
 
     @field_validator("password")
@@ -15,25 +22,24 @@ class Credentials(BaseModel):
         return value
 
 
-class UserRegister(Credentials):
-    email: str
-    password: str
-
-
-class UserLogin(Credentials):
-    email: str
-    password: str
-
-
 class UserResponse(BaseModel):
     id: int
     email: str
-    created_at: Optional[datetime] = None
-
-    class Config:
-        from_attributes = True
+    created_at: datetime
+    role_id: int
+    role: str
+    permissions: list[str]
 
 
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
+
+
+class Assignment(BaseModel, extra="forbid"):
+    role_id: int
+
+
+class Role(BaseModel, extra="forbid"):
+    name: str = Field(pattern=r"^[a-z][a-z0-9_-]{1,39}$")
+    permissions: set[str]

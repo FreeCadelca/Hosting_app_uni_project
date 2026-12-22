@@ -1,0 +1,16 @@
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+GRANT SELECT ON roles, role_permissions TO auth, product, management, payment;
+GRANT SELECT(id,role_id) ON users TO product, management, payment;
+GRANT SELECT, INSERT ON users, roles TO auth;
+GRANT UPDATE(role_id) ON users TO auth;
+GRANT INSERT, DELETE ON role_permissions TO auth;
+GRANT USAGE ON SEQUENCE users_id_seq, roles_id_seq TO auth;
+GRANT SELECT ON plans TO product;
+GRANT INSERT, SELECT ON orders TO product;
+GRANT INSERT, SELECT(id) ON servers TO product;
+GRANT USAGE ON SEQUENCE orders_id_seq, servers_id_seq TO product;
+GRANT SELECT, UPDATE(status) ON orders TO payment;
+GRANT SELECT(id,status,updated_at,ip_address) ON servers TO payment;
+GRANT SELECT ON orders TO provisioning;
+GRANT SELECT, UPDATE ON servers TO management, provisioning;
+GRANT pg_monitor TO metrics;

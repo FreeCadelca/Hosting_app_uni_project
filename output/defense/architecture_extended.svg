@@ -1,0 +1,551 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3368" height="2382" viewBox="0 0 3368 2382"><title>Hosting Service. Сеть и архитектура приложения</title>
+<rect x="0" y="0" width="3368" height="2382" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<g id="title">
+<rect x="0" y="0" width="3368" height="136" rx="0" fill="#102C42" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="48" y="66" font-family="Arial,sans-serif" font-weight="700" font-size="54" fill="#FFFFFF" text-anchor="start">Hosting Service</text>
+<text x="495" y="65" font-family="Arial,sans-serif" font-weight="400" font-size="42" fill="#DDF3F5" text-anchor="start">Сеть, сервисы и путь заказа</text>
+<text x="50" y="108" font-family="Arial,sans-serif" font-weight="400" font-size="23" fill="#CFE4EB" text-anchor="start">Windows  /  Ubuntu WSL2  /  k3d-hosting-final  /  Kubernetes v1.31.5+k3s1  /  пространство имён hosting  /  режим full</text>
+<text x="2225" y="69" font-family="Arial,sans-serif" font-weight="700" font-size="44" fill="#FFFFFF" text-anchor="start">22</text>
+<text x="2225" y="104" font-family="Arial,sans-serif" font-weight="400" font-size="21" fill="#A5E6DF" text-anchor="start">пода</text>
+<text x="2485" y="69" font-family="Arial,sans-serif" font-weight="700" font-size="44" fill="#FFFFFF" text-anchor="start">23</text>
+<text x="2485" y="104" font-family="Arial,sans-serif" font-weight="400" font-size="21" fill="#A5E6DF" text-anchor="start">службы</text>
+<text x="2745" y="69" font-family="Arial,sans-serif" font-weight="700" font-size="44" fill="#FFFFFF" text-anchor="start">9</text>
+<text x="2745" y="104" font-family="Arial,sans-serif" font-weight="400" font-size="21" fill="#A5E6DF" text-anchor="start">томов PVC</text>
+<text x="3020" y="69" font-family="Arial,sans-serif" font-weight="700" font-size="44" fill="#FFFFFF" text-anchor="start">1</text>
+<text x="3020" y="104" font-family="Arial,sans-serif" font-weight="400" font-size="21" fill="#A5E6DF" text-anchor="start">узел k3d</text>
+</g>
+<g id="access">
+<rect x="44" y="166" width="1354" height="279" rx="17" fill="#FFFFFF" stroke="#4A5972" stroke-width="1.8" stroke-dasharray="9 7"/>
+<rect x="45" y="167" width="1352" height="49" rx="16" fill="#F1F4F8" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="45" y="191" width="1352" height="25" rx="0" fill="#F1F4F8" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="64" y="200" font-family="Courier New,monospace" font-weight="700" font-size="21" fill="#4A5972" text-anchor="start">01</text>
+<text x="122" y="200" font-family="Arial,sans-serif" font-weight="700" font-size="25" fill="#4A5972" text-anchor="start">Локальный доступ</text>
+<text x="1380" y="199" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#4A5972" text-anchor="end">Windows и WSL2  /  только 127.0.0.1</text>
+<rect x="65" y="241" width="282" height="123" rx="12" fill="#F1F4F8" stroke="#4A5972" stroke-width="2" stroke-dasharray="none"/>
+<text x="206.0" y="274" font-family="Arial,sans-serif" font-weight="700" font-size="24" fill="#4A5972" text-anchor="middle">Браузер клиента</text>
+<text x="206.0" y="310.5" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">https://localhost:8443</text>
+<text x="206.0" y="347.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Кабинет и API</text>
+<rect x="509" y="241" width="350" height="123" rx="12" fill="#F1F4F8" stroke="#4A5972" stroke-width="2" stroke-dasharray="none"/>
+<text x="684.0" y="274" font-family="Arial,sans-serif" font-weight="700" font-size="24" fill="#4A5972" text-anchor="middle">kubectl port-forward</text>
+<text x="684.0" y="310.5" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">127.0.0.1:8443-8446</text>
+<text x="684.0" y="347.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Цель deployment/edge</text>
+<rect x="1022" y="241" width="350" height="123" rx="12" fill="#F1F4F8" stroke="#4A5972" stroke-width="2" stroke-dasharray="none"/>
+<text x="1197.0" y="274" font-family="Arial,sans-serif" font-weight="700" font-size="24" fill="#4A5972" text-anchor="middle">API Kubernetes</text>
+<text x="1197.0" y="310.5" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">127.0.0.1:16443</text>
+<text x="1197.0" y="347.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Узел 172.18.0.3:6443</text>
+<polyline points="347,300 509,300" stroke="#4A5972" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="509,300 495.15505153455325,294.22787716787633 495.15505153455325,305.77212283212367 509,300" stroke="#4A5972" stroke-width="1" stroke-linejoin="round" fill="#4A5972" stroke-dasharray="none"/>
+<rect x="387.49951171875" y="273" width="81.0009765625" height="27" rx="6" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="428" y="291" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#4A5972" text-anchor="middle">HTTPS</text>
+<polyline points="859,300 1022,300" stroke="#4A5972" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="1022,300 1008.1550515345532,294.22787716787633 1008.1550515345532,305.77212283212367 1022,300" stroke="#4A5972" stroke-width="1" stroke-linejoin="round" fill="#4A5972" stroke-dasharray="none"/>
+<rect x="891.36962890625" y="273" width="97.26074218750001" height="27" rx="6" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="940" y="291" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#4A5972" text-anchor="middle">Туннель</text>
+<text x="68" y="415" font-family="Arial,sans-serif" font-weight="400" font-size="20" fill="#456175" text-anchor="start">ОС выбирает временный порт. Подписи показывают порт назначения или передаваемые данные.</text>
+<rect x="1423" y="166" width="953" height="279" rx="17" fill="#FFFFFF" stroke="#4A5972" stroke-width="1.8" stroke-dasharray="9 7"/>
+<rect x="1424" y="167" width="951" height="49" rx="16" fill="#F1F4F8" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="1424" y="191" width="951" height="25" rx="0" fill="#F1F4F8" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="1443" y="200" font-family="Courier New,monospace" font-weight="700" font-size="21" fill="#4A5972" text-anchor="start">02</text>
+<text x="1501" y="200" font-family="Arial,sans-serif" font-weight="700" font-size="25" fill="#4A5972" text-anchor="start">DNS кластера</text>
+<text x="2358" y="199" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#4A5972" text-anchor="end">kube-system  /  UDP и TCP 53</text>
+<rect x="1444" y="235" width="354" height="111" rx="12" fill="#F1F4F8" stroke="#4A5972" stroke-width="2" stroke-dasharray="none"/>
+<text x="1621.0" y="268" font-family="Arial,sans-serif" font-weight="700" font-size="24" fill="#4A5972" text-anchor="middle">kube-dns  •  Service</text>
+<text x="1621.0" y="298.5" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">10.43.0.10:53</text>
+<text x="1621.0" y="329.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">DNS из /etc/resolv.conf</text>
+<rect x="1930" y="235" width="425" height="111" rx="12" fill="#F1F4F8" stroke="#4A5972" stroke-width="2" stroke-dasharray="none"/>
+<text x="2142.5" y="268" font-family="Arial,sans-serif" font-weight="700" font-size="24" fill="#4A5972" text-anchor="middle">CoreDNS</text>
+<text x="2142.5" y="298.5" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">coredns-ccb96694c-tvgvb</text>
+<text x="2142.5" y="329.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">10.42.0.76:53   /   метрики 9153</text>
+<polyline points="1798,289 1930,289" stroke="#4A5972" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="1930,289 1916.1550515345532,283.22787716787633 1916.1550515345532,294.77212283212367 1930,289" stroke="#4A5972" stroke-width="1" stroke-linejoin="round" fill="#4A5972" stroke-dasharray="none"/>
+<polyline points="1798,289 1811.8449484654468,294.77212283212367 1811.8449484654468,283.22787716787633 1798,289" stroke="#4A5972" stroke-width="1" stroke-linejoin="round" fill="#4A5972" stroke-dasharray="none"/>
+<rect x="1833.998046875" y="261" width="60.00390625000001" height="27" rx="6" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="1864" y="279" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#4A5972" text-anchor="middle">DNS</text>
+<text x="1450" y="385" font-family="Courier New,monospace" font-weight="700" font-size="22" fill="#102C42" text-anchor="start">product-headless.hosting.svc.cluster.local</text>
+<text x="2349" y="385" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#4A5972" text-anchor="end">A  /  10.42.0.59 и .71</text>
+<text x="1450" y="417" font-family="Arial,sans-serif" font-weight="400" font-size="20" fill="#456175" text-anchor="start">Две записи A возвращают IP подов. Общего ClusterIP у этой службы нет.</text>
+</g>
+<g id="edge">
+<rect x="44" y="492" width="2332" height="312" rx="17" fill="#FFFFFF" stroke="#A4510E" stroke-width="1.8" stroke-dasharray="9 7"/>
+<rect x="45" y="493" width="2330" height="49" rx="16" fill="#FFF4E4" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="45" y="517" width="2330" height="25" rx="0" fill="#FFF4E4" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="64" y="526" font-family="Courier New,monospace" font-weight="700" font-size="21" fill="#A4510E" text-anchor="start">03</text>
+<text x="122" y="526" font-family="Arial,sans-serif" font-weight="700" font-size="25" fill="#A4510E" text-anchor="start">Вход и маршрутизация</text>
+<text x="2358" y="525" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#A4510E" text-anchor="end">tier=edge   /   TLS 1.2 и 1.3   /   X-Request-ID связывает запрос с журналом</text>
+<rect x="68" y="563" width="399" height="132" rx="12" fill="#F1F4F8" stroke="#4A5972" stroke-width="2" stroke-dasharray="none"/>
+<text x="267.5" y="596" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#4A5972" text-anchor="middle">Тестовый клиент</text>
+<text x="267.5" y="623.3333333333334" font-family="Courier New,monospace" font-weight="700" font-size="18" fill="#102C42" text-anchor="middle">tier=client  •  app=client</text>
+<text x="267.5" y="650.6666666666666" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">Доступ к edge по HTTPS 8443</text>
+<text x="267.5" y="678.0" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">Прямой доступ к auth закрыт</text>
+<rect x="613" y="557" width="555" height="145" rx="12" fill="#FFF4E4" stroke="#A4510E" stroke-width="2" stroke-dasharray="none"/>
+<text x="890.5" y="590" font-family="Arial,sans-serif" font-weight="700" font-size="25" fill="#A4510E" text-anchor="middle">nginx  /  edge:8443</text>
+<text x="890.5" y="621.6666666666666" font-family="Courier New,monospace" font-weight="700" font-size="20" fill="#102C42" text-anchor="middle">edge-6b4d59cc78-hd9sg</text>
+<text x="890.5" y="653.3333333333334" font-family="Arial,sans-serif" font-weight="400" font-size="20" fill="#244358" text-anchor="middle">Под 10.42.0.83   /   Service 10.43.240.194</text>
+<text x="890.5" y="685.0" font-family="Arial,sans-serif" font-weight="400" font-size="20" fill="#244358" text-anchor="middle">GET /    •    HTML, CSS и JavaScript</text>
+<rect x="1310" y="557" width="1039" height="145" rx="12" fill="#FFF4E4" stroke="#A4510E" stroke-width="2" stroke-dasharray="none"/>
+<text x="1829.5" y="590" font-family="Arial,sans-serif" font-weight="700" font-size="24" fill="#A4510E" text-anchor="middle">ACL, лимит по IP и ModSecurity</text>
+<text x="1829.5" y="621.6666666666666" font-family="Arial,sans-serif" font-weight="400" font-size="20" fill="#244358" text-anchor="middle">Адрес в deny.conf получает 403. nginx проверяет адрес соединения до передачи запроса в API.</text>
+<text x="1829.5" y="653.3333333333334" font-family="Arial,sans-serif" font-weight="400" font-size="20" fill="#244358" text-anchor="middle">10 запросов с IP за 60 с. При превышении лимита ответ 429 содержит Retry-After.</text>
+<text x="1829.5" y="685.0" font-family="Arial,sans-serif" font-weight="400" font-size="20" fill="#244358" text-anchor="middle">Правило 11001 запрещает метод (403). Правило 11002 требует JSON для части POST (415).</text>
+<polyline points="467,627 613,627" stroke="#A4510E" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="613,627 599.1550515345532,621.2278771678763 599.1550515345532,632.7721228321237 613,627" stroke="#A4510E" stroke-width="1" stroke-linejoin="round" fill="#A4510E" stroke-dasharray="none"/>
+<rect x="489.47998046875" y="599" width="101.04003906250001" height="27" rx="6" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="540" y="617" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#A4510E" text-anchor="middle">TLS 8443</text>
+<polyline points="1168,627 1310,627" stroke="#A4510E" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="1310,627 1296.1550515345532,621.2278771678763 1296.1550515345532,632.7721228321237 1310,627" stroke="#A4510E" stroke-width="1" stroke-linejoin="round" fill="#A4510E" stroke-dasharray="none"/>
+<rect x="1184.46337890625" y="599" width="109.07324218750001" height="27" rx="6" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="1239" y="617" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#A4510E" text-anchor="middle">Проверки</text>
+<polyline points="1197,364 1197,467 891,467 891,557" stroke="#A4510E" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="891,557 896.7721228321237,543.1550515345532 885.2278771678763,543.1550515345532 891,557" stroke="#A4510E" stroke-width="1" stroke-linejoin="round" fill="#A4510E" stroke-dasharray="none"/>
+<rect x="978.9560546875" y="455" width="130.087890625" height="27" rx="6" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="1044" y="473" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#A4510E" text-anchor="middle">8443 → 8443</text>
+<polyline points="1829,702 1829,724 245,724" stroke="#A4510E" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="1829,724 2126,724" stroke="#A4510E" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<ellipse cx="245" cy="724" rx="4" ry="4" fill="#A4510E" stroke="#A4510E" stroke-width="2"/>
+<polyline points="245,724 245,751" stroke="#A4510E" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="245,751 250.77212283212367,737.1550515345532 239.22787716787633,737.1550515345532 245,751" stroke="#A4510E" stroke-width="1" stroke-linejoin="round" fill="#A4510E" stroke-dasharray="none"/>
+<rect x="68.0" y="751" width="354" height="40" rx="6" fill="#FFF4E4" stroke="#A4510E" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="245" y="778" font-family="Courier New,monospace" font-weight="700" font-size="21" fill="#A4510E" text-anchor="middle">/api/auth/</text>
+<ellipse cx="923" cy="724" rx="4" ry="4" fill="#A4510E" stroke="#A4510E" stroke-width="2"/>
+<polyline points="923,724 923,751" stroke="#A4510E" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="923,751 928.7721228321237,737.1550515345532 917.2278771678763,737.1550515345532 923,751" stroke="#A4510E" stroke-width="1" stroke-linejoin="round" fill="#A4510E" stroke-dasharray="none"/>
+<rect x="482.0" y="751" width="882" height="40" rx="6" fill="#FFF4E4" stroke="#A4510E" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="923" y="778" font-family="Courier New,monospace" font-weight="700" font-size="21" fill="#A4510E" text-anchor="middle">/api/products/</text>
+<ellipse cx="1589" cy="724" rx="4" ry="4" fill="#A4510E" stroke="#A4510E" stroke-width="2"/>
+<polyline points="1589,724 1589,751" stroke="#A4510E" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="1589,751 1594.7721228321236,737.1550515345532 1583.2278771678764,737.1550515345532 1589,751" stroke="#A4510E" stroke-width="1" stroke-linejoin="round" fill="#A4510E" stroke-dasharray="none"/>
+<rect x="1393.0" y="751" width="392" height="40" rx="6" fill="#FFF4E4" stroke="#A4510E" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1589" y="778" font-family="Courier New,monospace" font-weight="700" font-size="21" fill="#A4510E" text-anchor="middle">/api/payment/</text>
+<ellipse cx="2126" cy="724" rx="4" ry="4" fill="#A4510E" stroke="#A4510E" stroke-width="2"/>
+<polyline points="2126,724 2126,751" stroke="#A4510E" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="2126,751 2131.772122832124,737.1550515345532 2120.227877167876,737.1550515345532 2126,751" stroke="#A4510E" stroke-width="1" stroke-linejoin="round" fill="#A4510E" stroke-dasharray="none"/>
+<rect x="1906.5" y="751" width="439" height="40" rx="6" fill="#FFF4E4" stroke="#A4510E" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="2126" y="778" font-family="Courier New,monospace" font-weight="700" font-size="21" fill="#A4510E" text-anchor="middle">/api/servers/</text>
+</g>
+<g id="application">
+<rect x="44" y="863" width="2332" height="771" rx="17" fill="#FFFFFF" stroke="#006D69" stroke-width="1.8" stroke-dasharray="9 7"/>
+<rect x="45" y="864" width="2330" height="49" rx="16" fill="#E5F6F2" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="45" y="888" width="2330" height="25" rx="0" fill="#E5F6F2" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="64" y="897" font-family="Courier New,monospace" font-weight="700" font-size="21" fill="#006D69" text-anchor="start">04</text>
+<text x="122" y="897" font-family="Arial,sans-serif" font-weight="700" font-size="25" fill="#006D69" text-anchor="start">Сервисы</text>
+<text x="584" y="896" font-family="Arial,sans-serif" font-weight="700" font-size="21" fill="#A4510E" text-anchor="middle">tier=edge   /   HAProxy</text>
+<text x="1256" y="896" font-family="Arial,sans-serif" font-weight="700" font-size="21" fill="#006D69" text-anchor="middle">tier=app   /   FastAPI</text>
+<text x="1857" y="896" font-family="Arial,sans-serif" font-weight="700" font-size="21" fill="#205991" text-anchor="middle">tier=data   /   Redis и RabbitMQ</text>
+<polyline points="245,791 245,937" stroke="#A4510E" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="245,937 250.77212283212367,923.1550515345532 239.22787716787633,923.1550515345532 245,937" stroke="#A4510E" stroke-width="1" stroke-linejoin="round" fill="#A4510E" stroke-dasharray="none"/>
+<rect x="187.98046875" y="823" width="114.03906250000001" height="27" rx="6" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="245" y="841" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#A4510E" text-anchor="middle">HTTP 8000</text>
+<polyline points="923,791 923,937" stroke="#A4510E" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="923,937 928.7721228321237,923.1550515345532 917.2278771678763,923.1550515345532 923,937" stroke="#A4510E" stroke-width="1" stroke-linejoin="round" fill="#A4510E" stroke-dasharray="none"/>
+<rect x="865.98046875" y="823" width="114.03906250000001" height="27" rx="6" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="923" y="841" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#A4510E" text-anchor="middle">HTTP 8080</text>
+<polyline points="1589,791 1589,937" stroke="#A4510E" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="1589,937 1594.7721228321236,923.1550515345532 1583.2278771678764,923.1550515345532 1589,937" stroke="#A4510E" stroke-width="1" stroke-linejoin="round" fill="#A4510E" stroke-dasharray="none"/>
+<rect x="1531.98046875" y="823" width="114.03906250000001" height="27" rx="6" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="1589" y="841" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#A4510E" text-anchor="middle">HTTP 8000</text>
+<polyline points="2126,791 2126,937" stroke="#A4510E" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="2126,937 2131.772122832124,923.1550515345532 2120.227877167876,923.1550515345532 2126,937" stroke="#A4510E" stroke-width="1" stroke-linejoin="round" fill="#A4510E" stroke-dasharray="none"/>
+<rect x="2068.98046875" y="823" width="114.03906250000001" height="27" rx="6" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2126" y="841" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#A4510E" text-anchor="middle">HTTP 8000</text>
+<rect x="65" y="937" width="360" height="240" rx="12" fill="#E5F6F2" stroke="#006D69" stroke-width="2" stroke-dasharray="none"/>
+<text x="245.0" y="970" font-family="Arial,sans-serif" font-weight="700" font-size="29" fill="#006D69" text-anchor="middle">auth</text>
+<text x="245.0" y="1001.6666666666666" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">auth-d47d8cf55-hfcct</text>
+<text x="245.0" y="1033.3333333333333" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Под 10.42.0.66</text>
+<text x="245.0" y="1065.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Service 10.43.70.199</text>
+<text x="245.0" y="1096.6666666666667" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">POST /register  •  POST /login</text>
+<text x="245.0" y="1128.3333333333333" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">GET /me  •  GET /hello</text>
+<text x="245.0" y="1160.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">JWT и управление ролями</text>
+<rect x="620" y="937" width="606" height="167" rx="12" fill="#FFF4E4" stroke="#A4510E" stroke-width="2" stroke-dasharray="none"/>
+<text x="923.0" y="970" font-family="Arial,sans-serif" font-weight="700" font-size="24" fill="#A4510E" text-anchor="middle">HAProxy  /  roundrobin</text>
+<text x="923.0" y="999.25" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">haproxy-5946d79cff-c7gq2</text>
+<text x="923.0" y="1028.5" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Под 10.42.0.72   /   Service 10.43.23.36</text>
+<text x="923.0" y="1057.75" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">GET /ready каждые 2 с   •   fall 2   •   rise 1</text>
+<text x="923.0" y="1087.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">DNS product-headless   /   повторов запроса нет</text>
+<rect x="1380" y="937" width="418" height="171" rx="12" fill="#E5F6F2" stroke="#006D69" stroke-width="2" stroke-dasharray="none"/>
+<text x="1589.0" y="970" font-family="Arial,sans-serif" font-weight="700" font-size="27" fill="#006D69" text-anchor="middle">payment</text>
+<text x="1589.0" y="1000.25" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">payment-785fd7f678-tghp4</text>
+<text x="1589.0" y="1030.5" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Под 10.42.0.67   /   Service 10.43.219.55</text>
+<text x="1589.0" y="1060.75" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">POST /pay   •   orders.pay</text>
+<text x="1589.0" y="1091.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Проверка владельца и запись paid</text>
+<rect x="1902" y="937" width="448" height="240" rx="12" fill="#E5F6F2" stroke="#006D69" stroke-width="2" stroke-dasharray="none"/>
+<text x="2126.0" y="970" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#006D69" text-anchor="middle">management</text>
+<text x="2126.0" y="1001.6666666666666" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">management-6997466cd7-96kx2</text>
+<text x="2126.0" y="1033.3333333333333" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Под 10.42.0.65   /   Service 10.43.154.14</text>
+<text x="2126.0" y="1065.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">GET /   •   servers.read</text>
+<text x="2126.0" y="1096.6666666666667" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">POST /{sid}/{action}   •   servers.control</text>
+<text x="2126.0" y="1128.3333333333333" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">start, stop, reboot   /   проверка владельца</text>
+<text x="2126.0" y="1160.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Чужой VPS даёт 403, неверный статус 409</text>
+<rect x="464" y="1190" width="330" height="204" rx="12" fill="#E5F6F2" stroke="#006D69" stroke-width="2" stroke-dasharray="none"/>
+<text x="629.0" y="1223" font-family="Arial,sans-serif" font-weight="700" font-size="23" fill="#006D69" text-anchor="middle">product  /  1</text>
+<text x="629.0" y="1253.8" font-family="Courier New,monospace" font-weight="700" font-size="18" fill="#102C42" text-anchor="middle">product-5b7cc86ccc-6jk9c</text>
+<text x="629.0" y="1284.6" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">10.42.0.59:8000</text>
+<text x="629.0" y="1315.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">GET /plans   •   POST /order</text>
+<text x="629.0" y="1346.2" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">orders.create для заказа</text>
+<text x="629.0" y="1377.0" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">X-Served-By с именем пода</text>
+<rect x="1046" y="1190" width="310" height="204" rx="12" fill="#E5F6F2" stroke="#006D69" stroke-width="2" stroke-dasharray="none"/>
+<text x="1201.0" y="1223" font-family="Arial,sans-serif" font-weight="700" font-size="23" fill="#006D69" text-anchor="middle">product  /  2</text>
+<text x="1201.0" y="1253.8" font-family="Courier New,monospace" font-weight="700" font-size="18" fill="#102C42" text-anchor="middle">product-5b7cc86ccc-xxm8z</text>
+<text x="1201.0" y="1284.6" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">10.42.0.71:8000</text>
+<text x="1201.0" y="1315.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">GET /plans   •   POST /order</text>
+<text x="1201.0" y="1346.2" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">Общий ключ plans:all</text>
+<text x="1201.0" y="1377.0" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">Метрики на порту 9101</text>
+<polyline points="923,1104 923,1142" stroke="#A4510E" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="923,1142 629,1142 629,1190" stroke="#A4510E" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="629,1190 634.7721228321237,1176.1550515345532 623.2278771678763,1176.1550515345532 629,1190" stroke="#A4510E" stroke-width="1" stroke-linejoin="round" fill="#A4510E" stroke-dasharray="none"/>
+<rect x="718.98046875" y="1131" width="114.03906250000001" height="27" rx="6" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="776.0" y="1149" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#A4510E" text-anchor="middle">HTTP 8000</text>
+<polyline points="923,1142 1201,1142 1201,1190" stroke="#A4510E" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="1201,1190 1206.7721228321236,1176.1550515345532 1195.2278771678764,1176.1550515345532 1201,1190" stroke="#A4510E" stroke-width="1" stroke-linejoin="round" fill="#A4510E" stroke-dasharray="none"/>
+<rect x="1004.98046875" y="1131" width="114.03906250000001" height="27" rx="6" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="1062.0" y="1149" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#A4510E" text-anchor="middle">HTTP 8000</text>
+<ellipse cx="923" cy="1142" rx="4" ry="4" fill="#A4510E" stroke="#A4510E" stroke-width="2"/>
+<rect x="450" y="944" width="141" height="151" rx="12" fill="#F1F4F8" stroke="#4A5972" stroke-width="2" stroke-dasharray="none"/>
+<text x="520.5" y="977" font-family="Arial,sans-serif" font-weight="700" font-size="21" fill="#4A5972" text-anchor="middle">k6</text>
+<text x="520.5" y="1010.6666666666666" font-family="Arial,sans-serif" font-weight="400" font-size="17" fill="#244358" text-anchor="middle">Тестовый под</text>
+<text x="520.5" y="1044.3333333333333" font-family="Arial,sans-serif" font-weight="400" font-size="17" fill="#244358" text-anchor="middle">HTTP 8080</text>
+<text x="520.5" y="1078.0" font-family="Arial,sans-serif" font-weight="400" font-size="17" fill="#244358" text-anchor="middle">В обход WAF</text>
+<polyline points="591,1019 620,1019" stroke="#4A5972" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="620,1019 606.1550515345532,1013.2278771678763 606.1550515345532,1024.7721228321236 620,1019" stroke="#4A5972" stroke-width="1" stroke-linejoin="round" fill="#4A5972" stroke-dasharray="none"/>
+<rect x="835" y="1231" width="170" height="125" rx="12" fill="#EAF3FF" stroke="#205991" stroke-width="2" stroke-dasharray="none"/>
+<ellipse cx="920.0" cy="1236" rx="83.0" ry="12" fill="#FFFFFF" stroke="#205991" stroke-width="2"/>
+<text x="920.0" y="1275" font-family="Arial,sans-serif" font-weight="700" font-size="23" fill="#205991" text-anchor="middle">Redis</text>
+<text x="920.0" y="1307.0" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">6379</text>
+<text x="920.0" y="1339.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">TTL 300 с</text>
+<polyline points="794,1293 835,1293" stroke="#205991" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="835,1293 821.1550515345532,1287.2278771678764 821.1550515345532,1298.7721228321236 835,1293" stroke="#205991" stroke-width="1" stroke-linejoin="round" fill="#205991" stroke-dasharray="none"/>
+<polyline points="794,1293 807.8449484654468,1298.7721228321236 807.8449484654468,1287.2278771678764 794,1293" stroke="#205991" stroke-width="1" stroke-linejoin="round" fill="#205991" stroke-dasharray="none"/>
+<polyline points="1005,1293 1046,1293" stroke="#205991" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="1046,1293 1032.1550515345532,1287.2278771678764 1032.1550515345532,1298.7721228321236 1046,1293" stroke="#205991" stroke-width="1" stroke-linejoin="round" fill="#205991" stroke-dasharray="none"/>
+<polyline points="1005,1293 1018.8449484654468,1298.7721228321236 1018.8449484654468,1287.2278771678764 1005,1293" stroke="#205991" stroke-width="1" stroke-linejoin="round" fill="#205991" stroke-dasharray="none"/>
+<text x="920" y="1390" font-family="Courier New,monospace" font-weight="700" font-size="18" fill="#205991" text-anchor="middle">10.42.0.58</text>
+<rect x="719" y="1448" width="393" height="138" rx="12" fill="#EAF3FF" stroke="#205991" stroke-width="2" stroke-dasharray="none"/>
+<text x="915.5" y="1481" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#205991" text-anchor="middle">Кеш тарифов</text>
+<text x="915.5" y="1510.3333333333333" font-family="Courier New,monospace" font-weight="700" font-size="18" fill="#102C42" text-anchor="middle">redis-668f99fcc4-nvdfl</text>
+<text x="915.5" y="1539.6666666666667" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">Service 10.43.154.101   /   без PVC</text>
+<text x="915.5" y="1569.0" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">При промахе product читает PostgreSQL</text>
+<polyline points="920,1399 920,1448" stroke="#205991" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="9 7"/>
+<polyline points="920,1448 925.7721228321237,1434.1550515345532 914.2278771678763,1434.1550515345532 920,1448" stroke="#205991" stroke-width="1" stroke-linejoin="round" fill="#205991" stroke-dasharray="none"/>
+<rect x="1380" y="1153" width="418" height="250" rx="12" fill="#EAF3FF" stroke="#205991" stroke-width="2" stroke-dasharray="none"/>
+<text x="1589.0" y="1186" font-family="Arial,sans-serif" font-weight="700" font-size="23" fill="#205991" text-anchor="middle">RabbitMQ  /  AMQP 5672</text>
+<text x="1589.0" y="1214.5714285714287" font-family="Courier New,monospace" font-weight="700" font-size="18" fill="#102C42" text-anchor="middle">orders  →  order.paid</text>
+<text x="1589.0" y="1243.142857142857" font-family="Courier New,monospace" font-weight="700" font-size="18" fill="#102C42" text-anchor="middle">provisioning_queue  •  quorum</text>
+<text x="1589.0" y="1271.7142857142858" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">rmq1    10.42.0.77   /   10.43.161.159</text>
+<text x="1589.0" y="1300.2857142857142" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">rmq2    10.42.0.78   /   10.43.44.38</text>
+<text x="1589.0" y="1328.857142857143" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">rmq3    10.42.0.79   /   10.43.131.218</text>
+<text x="1589.0" y="1357.4285714285716" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">Кворум 2 из 3   •   3 тома по 1 GiB</text>
+<text x="1589.0" y="1386.0" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">Между узлами TCP 4369 и 25672</text>
+<rect x="1380" y="1460" width="418" height="150" rx="12" fill="#E5F6F2" stroke="#006D69" stroke-width="2" stroke-dasharray="none"/>
+<text x="1589.0" y="1493" font-family="Arial,sans-serif" font-weight="700" font-size="24" fill="#006D69" text-anchor="middle">provisioning</text>
+<text x="1589.0" y="1518.0" font-family="Courier New,monospace" font-weight="700" font-size="18" fill="#102C42" text-anchor="middle">provisioning-7fbb9f88f5-dm2lt</text>
+<text x="1589.0" y="1543.0" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">Под 10.42.0.60   /   Service 10.43.138.38</text>
+<text x="1589.0" y="1568.0" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">Клиент AMQP 5672   /   проверка пары ID</text>
+<text x="1589.0" y="1593.0" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">ACK после записи active в PostgreSQL</text>
+<polyline points="1589,1108 1589,1153" stroke="#205991" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="1589,1153 1594.7721228321236,1139.1550515345532 1583.2278771678764,1139.1550515345532 1589,1153" stroke="#205991" stroke-width="1" stroke-linejoin="round" fill="#205991" stroke-dasharray="none"/>
+<text x="1491" y="1136" font-family="Courier New,monospace" font-weight="700" font-size="17" fill="#205991" text-anchor="middle">order_id</text>
+<text x="1687" y="1136" font-family="Courier New,monospace" font-weight="700" font-size="17" fill="#205991" text-anchor="middle">server_id</text>
+<polyline points="1487,1403 1487,1460" stroke="#205991" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="1487,1460 1492.7721228321236,1446.1550515345532 1481.2278771678764,1446.1550515345532 1487,1460" stroke="#205991" stroke-width="1" stroke-linejoin="round" fill="#205991" stroke-dasharray="none"/>
+<polyline points="1685,1460 1685,1403" stroke="#205991" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="1685,1403 1679.2278771678764,1416.8449484654468 1690.7721228321236,1416.8449484654468 1685,1403" stroke="#205991" stroke-width="1" stroke-linejoin="round" fill="#205991" stroke-dasharray="none"/>
+<text x="1548" y="1437" font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#205991" text-anchor="middle">Доставка</text>
+<text x="1730" y="1437" font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#205991" text-anchor="middle">ACK</text>
+<text x="74" y="1231" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#006D69" text-anchor="start">Проверка прав</text>
+<text x="74" y="1264" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">Сервис проверяет подпись и срок JWT.</text>
+<text x="74" y="1293" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">Для защищённой операции он читает</text>
+<text x="74" y="1322" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">актуальные права роли из PostgreSQL.</text>
+<text x="74" y="1351" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">После отзыва права прежний JWT</text>
+<text x="74" y="1380" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">сохраняет вход, но запуск даёт 403.</text>
+<text x="74" y="1447" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#006D69" text-anchor="start">Состояние пода</text>
+<text x="74" y="1480" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">kubelet проверяет /ready каждые 4 с</text>
+<text x="74" y="1509" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">и /health каждые 12 с на порту 8000.</text>
+<text x="74" y="1538" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">Готовность пода сама по себе</text>
+<text x="74" y="1567" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">не подтверждает доступ от edge.</text>
+<text x="1936" y="1231" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#006D69" text-anchor="start">Повторная доставка</text>
+<text x="1936" y="1264" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">payment повторно ищет оплаченные</text>
+<text x="1936" y="1293" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">заказы без IP. Для зависшего статуса</text>
+<text x="1936" y="1322" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">provisioning порог составляет 60 с.</text>
+<text x="1936" y="1351" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">Если IP уже есть, обработчик пропускает</text>
+<text x="1936" y="1380" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">повторную выдачу и подтверждает задачу.</text>
+<text x="1936" y="1447" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#006D69" text-anchor="start">Кабинет клиента</text>
+<text x="1936" y="1480" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">GET /api/servers/?wait_for=7</text>
+<text x="1936" y="1509" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">Ожидание результата длится до 20 с.</text>
+<text x="1936" y="1538" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">VPS № 7 получил адрес 10.0.84.186.</text>
+<text x="1936" y="1567" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">Это учебная запись в базе данных.</text>
+<polyline points="245,1177 245,1195 446,1195 446,1690" stroke="#205991" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="446,1690 451.77212283212367,1676.1550515345532 440.22787716787633,1676.1550515345532 446,1690" stroke="#205991" stroke-width="1" stroke-linejoin="round" fill="#205991" stroke-dasharray="none"/>
+<polyline points="2126,1177 2126,1195 1880,1195 1880,1690" stroke="#205991" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="1880,1690 1885.7721228321236,1676.1550515345532 1874.2278771678764,1676.1550515345532 1880,1690" stroke="#205991" stroke-width="1" stroke-linejoin="round" fill="#205991" stroke-dasharray="none"/>
+<polyline points="629,1394 629,1690" stroke="#205991" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="629,1690 634.7721228321237,1676.1550515345532 623.2278771678763,1676.1550515345532 629,1690" stroke="#205991" stroke-width="1" stroke-linejoin="round" fill="#205991" stroke-dasharray="none"/>
+<polyline points="1201,1394 1201,1690" stroke="#205991" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="1201,1690 1206.7721228321236,1676.1550515345532 1195.2278771678764,1676.1550515345532 1201,1690" stroke="#205991" stroke-width="1" stroke-linejoin="round" fill="#205991" stroke-dasharray="none"/>
+<polyline points="1798,1015 1835,1015 1835,1690" stroke="#205991" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="1835,1690 1840.7721228321236,1676.1550515345532 1829.2278771678764,1676.1550515345532 1835,1690" stroke="#205991" stroke-width="1" stroke-linejoin="round" fill="#205991" stroke-dasharray="none"/>
+<polyline points="1589,1610 1589,1690" stroke="#205991" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="1589,1690 1594.7721228321236,1676.1550515345532 1583.2278771678764,1676.1550515345532 1589,1690" stroke="#205991" stroke-width="1" stroke-linejoin="round" fill="#205991" stroke-dasharray="none"/>
+<text x="538" y="1672" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#205991" text-anchor="middle">Права</text>
+<text x="911" y="1672" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#205991" text-anchor="middle">Заказы и тарифы</text>
+<text x="1386" y="1672" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#205991" text-anchor="middle">Статус VPS</text>
+<text x="1707" y="1672" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#205991" text-anchor="middle">Оплата</text>
+<text x="2116" y="1672" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#205991" text-anchor="middle">Список и команды</text>
+<rect x="67" y="1690" width="2284" height="60" rx="9" fill="#205991" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="1209" y="1729" font-family="Arial,sans-serif" font-weight="700" font-size="25" fill="#FFFFFF" text-anchor="middle">pg-write.hosting.svc.cluster.local:5432     /     10.43.6.7     /     SQL от пяти сервисов     /     селектор app=pg-a</text>
+</g>
+<g id="storage">
+<rect x="44" y="1794" width="2332" height="268" rx="17" fill="#FFFFFF" stroke="#205991" stroke-width="1.8" stroke-dasharray="9 7"/>
+<rect x="45" y="1795" width="2330" height="49" rx="16" fill="#EAF3FF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="45" y="1819" width="2330" height="25" rx="0" fill="#EAF3FF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="64" y="1828" font-family="Courier New,monospace" font-weight="700" font-size="21" fill="#205991" text-anchor="start">05</text>
+<text x="122" y="1828" font-family="Arial,sans-serif" font-weight="700" font-size="25" fill="#205991" text-anchor="start">PostgreSQL</text>
+<text x="2358" y="1827" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#205991" text-anchor="end">tier=data   /   разные тома на одном физическом ноутбуке</text>
+<rect x="91" y="1880" width="473" height="151" rx="12" fill="#EAF3FF" stroke="#205991" stroke-width="2" stroke-dasharray="none"/>
+<ellipse cx="327.5" cy="1885" rx="234.5" ry="12" fill="#FFFFFF" stroke="#205991" stroke-width="2"/>
+<text x="327.5" y="1924" font-family="Arial,sans-serif" font-weight="700" font-size="24" fill="#205991" text-anchor="middle">pg-a  /  ведущий</text>
+<text x="327.5" y="1954.0" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">10.42.0.80:5432</text>
+<text x="327.5" y="1984.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Service 10.43.225.121   /   PVC 1 GiB</text>
+<text x="327.5" y="2014.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Принимает записи через pg-write</text>
+<rect x="878" y="1880" width="470" height="151" rx="12" fill="#EAF3FF" stroke="#205991" stroke-width="2" stroke-dasharray="none"/>
+<ellipse cx="1113.0" cy="1885" rx="233.0" ry="12" fill="#FFFFFF" stroke="#205991" stroke-width="2"/>
+<text x="1113.0" y="1924" font-family="Arial,sans-serif" font-weight="700" font-size="24" fill="#205991" text-anchor="middle">pg-b  /  реплика</text>
+<text x="1113.0" y="1954.0" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">10.42.0.81:5432</text>
+<text x="1113.0" y="1984.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Service 10.43.168.55   /   PVC 1 GiB</text>
+<text x="1113.0" y="2014.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Получает журнал изменений</text>
+<polyline points="328,1750 328,1868" stroke="#205991" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="328,1868 333.77212283212367,1854.1550515345532 322.22787716787633,1854.1550515345532 328,1868" stroke="#205991" stroke-width="1" stroke-linejoin="round" fill="#205991" stroke-dasharray="none"/>
+<polyline points="564,1953 878,1953" stroke="#205991" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="878,1953 864.1550515345532,1947.2278771678764 864.1550515345532,1958.7721228321236 878,1953" stroke="#205991" stroke-width="1" stroke-linejoin="round" fill="#205991" stroke-dasharray="none"/>
+<rect x="651.40380859375" y="1919" width="137.1923828125" height="30" rx="6" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="720" y="1940" font-family="Arial,sans-serif" font-weight="700" font-size="21" fill="#205991" text-anchor="middle">Поток WAL</text>
+<text x="721" y="1985" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#205991" text-anchor="middle">Асинхронно  /  TCP 5432</text>
+<text x="1403" y="1893" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#205991" text-anchor="start">Переключение при отказе</text>
+<text x="1403" y="1926" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">После повышения pg-b оператор меняет селектор pg-write. Адрес службы сохраняется.</text>
+<text x="1403" y="1955" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">Проверка восстановления включает запись нового заказа и возврат резервного узла.</text>
+<text x="1403" y="1984" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">При резервном копировании pg_dump сохраняет данные отдельно от рабочего тома.</text>
+<text x="1403" y="2013" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">Контрольное восстановление выполняют в отдельной БД restore_test.</text>
+</g>
+<g id="telemetry">
+<rect x="2403" y="166" width="920" height="1896" rx="17" fill="#FFFFFF" stroke="#684790" stroke-width="1.8" stroke-dasharray="9 7"/>
+<rect x="2404" y="167" width="918" height="49" rx="16" fill="#F4EFFB" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="2404" y="191" width="918" height="25" rx="0" fill="#F4EFFB" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2423" y="200" font-family="Courier New,monospace" font-weight="700" font-size="21" fill="#684790" text-anchor="start">06</text>
+<text x="2481" y="200" font-family="Arial,sans-serif" font-weight="700" font-size="25" fill="#684790" text-anchor="start">Наблюдение и журналы</text>
+<text x="3305" y="199" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#684790" text-anchor="end">tier=monitoring</text>
+<text x="2863" y="253" font-family="Arial,sans-serif" font-weight="700" font-size="23" fill="#684790" text-anchor="middle">Оператор   /   127.0.0.1   /   те же порты в туннеле до nginx</text>
+<rect x="2437" y="282" width="260" height="93" rx="12" fill="#F4EFFB" stroke="#684790" stroke-width="2" stroke-dasharray="none"/>
+<text x="2567.0" y="315" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#684790" text-anchor="middle">HTTPS 8444</text>
+<text x="2567.0" y="358.0" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">grafana:3000</text>
+<rect x="2733" y="282" width="260" height="93" rx="12" fill="#F4EFFB" stroke="#684790" stroke-width="2" stroke-dasharray="none"/>
+<text x="2863.0" y="315" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#684790" text-anchor="middle">HTTPS 8445</text>
+<text x="2863.0" y="358.0" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">prometheus:9090</text>
+<rect x="3029" y="282" width="260" height="93" rx="12" fill="#F4EFFB" stroke="#684790" stroke-width="2" stroke-dasharray="none"/>
+<text x="3159.0" y="315" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#684790" text-anchor="middle">HTTPS 8446</text>
+<text x="3159.0" y="358.0" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">splunk:8000</text>
+<text x="2863" y="410" font-family="Arial,sans-serif" font-weight="400" font-size="20" fill="#456175" text-anchor="middle">nginx передаёт запросы по HTTP. Для входа 8445 включён Basic Auth.</text>
+<polyline points="2427,435 3299,435" stroke="#CAD8DF" stroke-width="1.3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<rect x="2427" y="467" width="368" height="150" rx="12" fill="#F4EFFB" stroke="#684790" stroke-width="2" stroke-dasharray="none"/>
+<text x="2611.0" y="500" font-family="Arial,sans-serif" font-weight="700" font-size="24" fill="#684790" text-anchor="middle">Grafana</text>
+<text x="2611.0" y="533.3333333333334" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">grafana-886dd959c-cttc4</text>
+<text x="2611.0" y="566.6666666666666" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Под 10.42.0.74</text>
+<text x="2611.0" y="600.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Service 10.43.227.233</text>
+<rect x="2932" y="467" width="367" height="150" rx="12" fill="#F4EFFB" stroke="#684790" stroke-width="2" stroke-dasharray="none"/>
+<text x="3115.5" y="500" font-family="Arial,sans-serif" font-weight="700" font-size="24" fill="#684790" text-anchor="middle">Prometheus</text>
+<text x="3115.5" y="533.3333333333334" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">prometheus-56b489c55b-swnpk</text>
+<text x="3115.5" y="566.6666666666666" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Под 10.42.0.68</text>
+<text x="3115.5" y="600.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Service 10.43.120.105</text>
+<polyline points="2795,541 2932,541" stroke="#684790" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="2932,541 2918.1550515345534,535.2278771678763 2918.1550515345534,546.7721228321237 2932,541" stroke="#684790" stroke-width="1" stroke-linejoin="round" fill="#684790" stroke-dasharray="none"/>
+<rect x="2818.468994140625" y="512" width="89.06201171875" height="26" rx="6" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2863" y="529" font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#684790" text-anchor="middle">PromQL</text>
+<text x="2863" y="568" font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#684790" text-anchor="middle">TCP 9090</text>
+<polyline points="3116,617 3116,690" stroke="#684790" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="3116,690 3121.772122832124,676.1550515345532 3110.227877167876,676.1550515345532 3116,690" stroke="#684790" stroke-width="1" stroke-linejoin="round" fill="#684790" stroke-dasharray="none"/>
+<rect x="3029.6865234375" y="643" width="172.62695312500003" height="27" rx="6" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="3116" y="661" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#684790" text-anchor="middle">GET каждые 15 с</text>
+<text x="2432" y="667" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#684790" text-anchor="start">21 цель в 14 группах</text>
+<rect x="2428" y="690" width="870" height="31" rx="1" fill="#684790" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2438" y="711.7" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#FFFFFF" text-anchor="start">Цель</text>
+<text x="2668" y="711.7" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#FFFFFF" text-anchor="start">Адрес опроса</text>
+<text x="3013" y="711.7" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#FFFFFF" text-anchor="start">Что измеряет</text>
+<rect x="2428" y="721" width="870" height="31" rx="1" fill="#F4EFFB" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2438" y="742.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">fastapi  × 4</text>
+<text x="2668" y="742.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">auth, payment, management,</text>
+<text x="3013" y="742.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">API и выдачу VPS</text>
+<rect x="2428" y="752" width="870" height="31" rx="1" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2438" y="773.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start"> </text>
+<text x="2668" y="773.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">provisioning   /   TCP 9101</text>
+<text x="3013" y="773.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start"></text>
+<rect x="2428" y="783" width="870" height="31" rx="1" fill="#F4EFFB" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2438" y="804.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">product  × 2</text>
+<text x="2668" y="804.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">DNS A каждые 5 с   /   9101</text>
+<text x="3013" y="804.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">Тарифы и кеш</text>
+<rect x="2428" y="814" width="870" height="31" rx="1" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2438" y="835.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">nginx</text>
+<text x="2668" y="835.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">edge-metrics:9113</text>
+<text x="3013" y="835.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">127.0.0.1:8081/status</text>
+<rect x="2428" y="845" width="870" height="31" rx="1" fill="#F4EFFB" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2438" y="866.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">haproxy</text>
+<text x="2668" y="866.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">haproxy:8405</text>
+<text x="3013" y="866.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">Запросы к репликам</text>
+<rect x="2428" y="876" width="870" height="31" rx="1" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2438" y="897.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">postgres  × 2</text>
+<text x="2668" y="897.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">pg-a-metrics, pg-b-metrics:9187</text>
+<text x="3013" y="897.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">Подключения к БД</text>
+<rect x="2428" y="907" width="870" height="31" rx="1" fill="#F4EFFB" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2438" y="928.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">redis</text>
+<text x="2668" y="928.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">redis-metrics:9121</text>
+<text x="3013" y="928.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">Кеш и память</text>
+<rect x="2428" y="938" width="870" height="31" rx="1" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2438" y="959.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">rabbitmq  × 3</text>
+<text x="2668" y="959.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">rmq1, rmq2, rmq3   /   15692</text>
+<text x="3013" y="959.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">Очереди и узлы</text>
+<rect x="2428" y="969" width="870" height="31" rx="1" fill="#F4EFFB" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2438" y="990.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">linux</text>
+<text x="2668" y="990.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">node:9100</text>
+<text x="3013" y="990.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">CPU, память, диск</text>
+<rect x="2428" y="1000" width="870" height="31" rx="1" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2438" y="1021.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">apiserver</text>
+<text x="2668" y="1021.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">172.18.0.3:6443   /   HTTPS</text>
+<text x="3013" y="1021.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">API Kubernetes</text>
+<rect x="2428" y="1031" width="870" height="31" rx="1" fill="#F4EFFB" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2438" y="1052.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">kubelet + cadvisor</text>
+<text x="2668" y="1052.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">172.18.0.3:10250   /   HTTPS</text>
+<text x="3013" y="1052.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">Узел и контейнеры</text>
+<rect x="2428" y="1062" width="870" height="31" rx="1" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2438" y="1083.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">grafana + prometheus</text>
+<text x="2668" y="1083.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">grafana:3000, localhost:9090</text>
+<text x="3013" y="1083.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">Панели и сбор метрик</text>
+<rect x="2428" y="1093" width="870" height="31" rx="1" fill="#F4EFFB" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2438" y="1114.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">fluent</text>
+<text x="2668" y="1114.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">fluent:2020</text>
+<text x="3013" y="1114.7" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">Доставка журналов</text>
+<text x="2432" y="1162" font-family="Arial,sans-serif" font-weight="700" font-size="23" fill="#684790" text-anchor="start">Экспортёры и служебные адреса</text>
+<rect x="2428" y="1185" width="870" height="32" rx="1" fill="#684790" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2438" y="1207.4" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#FFFFFF" text-anchor="start">Под или контейнер</text>
+<text x="2776" y="1207.4" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#FFFFFF" text-anchor="start">IP пода</text>
+<text x="2951" y="1207.4" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#FFFFFF" text-anchor="start">ClusterIP</text>
+<text x="3137" y="1207.4" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#FFFFFF" text-anchor="start">Источник</text>
+<rect x="2428" y="1217" width="870" height="32" rx="1" fill="#F4EFFB" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2438" y="1239.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">node-5bcd4bcf5c-nxv8p</text>
+<text x="2776" y="1239.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">10.42.0.73</text>
+<text x="2951" y="1239.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">10.43.64.57</text>
+<text x="3137" y="1239.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">Узел Linux</text>
+<rect x="2428" y="1249" width="870" height="32" rx="1" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2438" y="1271.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">nginx-exporter в поде edge</text>
+<text x="2776" y="1271.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">10.42.0.83</text>
+<text x="2951" y="1271.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">10.43.146.235</text>
+<text x="3137" y="1271.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">/status</text>
+<rect x="2428" y="1281" width="870" height="32" rx="1" fill="#F4EFFB" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2438" y="1303.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">pg-a-metrics-58fd89c7cd-6slhr</text>
+<text x="2776" y="1303.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">10.42.0.64</text>
+<text x="2951" y="1303.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">10.43.233.198</text>
+<text x="3137" y="1303.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">pg-a:5432</text>
+<rect x="2428" y="1313" width="870" height="32" rx="1" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2438" y="1335.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">pg-b-metrics-5479776479-75dkr</text>
+<text x="2776" y="1335.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">10.42.0.70</text>
+<text x="2951" y="1335.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">10.43.221.29</text>
+<text x="3137" y="1335.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">pg-b:5432</text>
+<rect x="2428" y="1345" width="870" height="32" rx="1" fill="#F4EFFB" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2438" y="1367.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">redis-metrics-77b8d64b8c-zstbd</text>
+<text x="2776" y="1367.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">10.42.0.57</text>
+<text x="2951" y="1367.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">10.43.137.84</text>
+<text x="3137" y="1367.4" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#102C42" text-anchor="start">redis:6379</text>
+<text x="2430" y="1410" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#456175" text-anchor="start">Prometheus хранит данные до 6 ч или 768 МБ на томе 2 GiB.</text>
+<polyline points="2428,1435 3298,1435" stroke="#CAD8DF" stroke-width="1.3" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<text x="2430" y="1476" font-family="Arial,sans-serif" font-weight="700" font-size="25" fill="#684790" text-anchor="start">Журналы контейнеров в Splunk</text>
+<rect x="2428" y="1500" width="365" height="185" rx="12" fill="#F4EFFB" stroke="#684790" stroke-width="2" stroke-dasharray="none"/>
+<text x="2610.5" y="1533" font-family="Arial,sans-serif" font-weight="700" font-size="23" fill="#684790" text-anchor="middle">Fluent Bit</text>
+<text x="2610.5" y="1566.75" font-family="Courier New,monospace" font-weight="700" font-size="18" fill="#102C42" text-anchor="middle">fluent-kbf22</text>
+<text x="2610.5" y="1600.5" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">10.42.0.63   /   10.43.41.220</text>
+<text x="2610.5" y="1634.25" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">/var/log/containers/</text>
+<text x="2610.5" y="1668.0" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">Буфер на PVC 256 MiB</text>
+<rect x="2935" y="1500" width="364" height="185" rx="12" fill="#F4EFFB" stroke="#684790" stroke-width="2" stroke-dasharray="none"/>
+<text x="3117.0" y="1533" font-family="Arial,sans-serif" font-weight="700" font-size="23" fill="#684790" text-anchor="middle">Splunk Enterprise</text>
+<text x="3117.0" y="1566.75" font-family="Courier New,monospace" font-weight="700" font-size="18" fill="#102C42" text-anchor="middle">splunk-64bcf999b8-bwlsk</text>
+<text x="3117.0" y="1600.5" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">10.42.0.82   /   10.43.84.196</text>
+<text x="3117.0" y="1634.25" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">Индекс hosting</text>
+<text x="3117.0" y="1668.0" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#244358" text-anchor="middle">PVC 2 GiB и 8 GiB</text>
+<polyline points="2793,1591 2935,1591" stroke="#684790" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="2935,1591 2921.1550515345534,1585.2278771678764 2921.1550515345534,1596.7721228321236 2935,1591" stroke="#684790" stroke-width="1" stroke-linejoin="round" fill="#684790" stroke-dasharray="none"/>
+<rect x="2811.47607421875" y="1562" width="105.04785156250001" height="27" rx="6" fill="#FFFFFF" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2864" y="1580" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#684790" text-anchor="middle">HEC 8088</text>
+<text x="2864" y="1622" font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#684790" text-anchor="middle">HTTPS</text>
+<text x="2432" y="1723" font-family="Arial,sans-serif" font-weight="400" font-size="20" fill="#244358" text-anchor="start">Fluent Bit передаёт выбранные поля без токенов, паролей и тел запросов.</text>
+<polyline points="3258,1685 3258,1791 2636,1791" stroke="#684790" stroke-width="2" stroke-linejoin="round" fill="none" stroke-dasharray="9 7"/>
+<polyline points="2636,1791 2636,1806" stroke="#684790" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="2636,1806 2641.772122832124,1792.1550515345532 2630.227877167876,1792.1550515345532 2636,1806" stroke="#684790" stroke-width="1" stroke-linejoin="round" fill="#684790" stroke-dasharray="none"/>
+<polyline points="3090,1791 3090,1806" stroke="#684790" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="3090,1806 3095.772122832124,1792.1550515345532 3084.227877167876,1792.1550515345532 3090,1806" stroke="#684790" stroke-width="1" stroke-linejoin="round" fill="#684790" stroke-dasharray="none"/>
+<text x="2430" y="1770" font-family="Arial,sans-serif" font-weight="700" font-size="23" fill="#684790" text-anchor="start">Поиск каждую минуту за последние две минуты</text>
+<rect x="2428" y="1806" width="416" height="161" rx="12" fill="#F4EFFB" stroke="#684790" stroke-width="2" stroke-dasharray="none"/>
+<text x="2636.0" y="1839" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#684790" text-anchor="middle">AuthUnavailable  /  4</text>
+<text x="2636.0" y="1876.0" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">GET /api/auth/health</text>
+<text x="2636.0" y="1913.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Порог 2 разных request_id за окно.</text>
+<text x="2636.0" y="1950.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Статус 502 или 504 в журнале edge.</text>
+<rect x="2882" y="1806" width="416" height="161" rx="12" fill="#F4EFFB" stroke="#684790" stroke-width="2" stroke-dasharray="none"/>
+<text x="3090.0" y="1839" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#684790" text-anchor="middle">WafBurst  /  3</text>
+<text x="3090.0" y="1876.0" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">event=waf_rate</text>
+<text x="3090.0" y="1913.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Порог 3 разных request_id с одного IP.</text>
+<text x="3090.0" y="1950.0" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="middle">Лимит вернул HTTP 429.</text>
+<text x="2863" y="2007" font-family="Arial,sans-serif" font-weight="400" font-size="20" fill="#456175" text-anchor="middle">Оповещения хранятся 24 ч. Повторы подавляются на 2 минуты.</text>
+</g>
+<g id="policy">
+<rect x="44" y="2093" width="2332" height="206" rx="17" fill="#FFFFFF" stroke="#102C42" stroke-width="1.8" stroke-dasharray="9 7"/>
+<rect x="45" y="2094" width="2330" height="49" rx="16" fill="#ECF2F5" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="45" y="2118" width="2330" height="25" rx="0" fill="#ECF2F5" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="64" y="2127" font-family="Courier New,monospace" font-weight="700" font-size="21" fill="#102C42" text-anchor="start">07</text>
+<text x="122" y="2127" font-family="Arial,sans-serif" font-weight="700" font-size="25" fill="#102C42" text-anchor="start">Сетевая изоляция</text>
+<text x="2358" y="2126" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#102C42" text-anchor="end">NetworkPolicy   /   deny-ingress и 25 разрешающих правил</text>
+<text x="68" y="2181" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#102C42" text-anchor="start">Адреса и границы</text>
+<text x="68" y="2214" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">Подсеть узла 10.42.0.0/24. IP подов могут меняться.</text>
+<text x="68" y="2243" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">Указаны адреса из одного запуска, сначала под, затем Service.</text>
+<text x="68" y="2272" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">Зоны задаёт tier. Политики выбирают поды по метке app.</text>
+<text x="851" y="2181" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#102C42" text-anchor="start">Входящие соединения</text>
+<text x="851" y="2214" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">edge может обратиться к auth:8000, но не к PostgreSQL.</text>
+<text x="851" y="2243" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">К Redis на 6379 подключаются product и redis-metrics.</text>
+<text x="851" y="2272" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">Fluent Bit открывает соединение с HEC на порту 8088.</text>
+<text x="1626" y="2181" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#102C42" text-anchor="start">Исходящие соединения</text>
+<text x="1626" y="2214" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">Политик Egress нет. DNS доступен за пределами hosting.</text>
+<text x="1626" y="2243" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">Исходный порт динамический. Например, edge подключается</text>
+<text x="1626" y="2272" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#244358" text-anchor="start">к auth:8000 с временного порта, а не с 8443.</text>
+</g>
+<g id="order">
+<rect x="2403" y="2093" width="920" height="206" rx="17" fill="#FFFFFF" stroke="#006D69" stroke-width="1.8" stroke-dasharray="9 7"/>
+<rect x="2404" y="2094" width="918" height="49" rx="16" fill="#E5F6F2" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="2404" y="2118" width="918" height="25" rx="0" fill="#E5F6F2" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="2423" y="2127" font-family="Courier New,monospace" font-weight="700" font-size="21" fill="#006D69" text-anchor="start">08</text>
+<text x="2481" y="2127" font-family="Arial,sans-serif" font-weight="700" font-size="25" fill="#006D69" text-anchor="start">Заказ № 7</text>
+<text x="3305" y="2126" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#006D69" text-anchor="end">VPS № 7   /   5,697 с от paid до active</text>
+<text x="2493" y="2190" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#006D69" text-anchor="middle">ordered</text>
+<polyline points="2502,2214 2631,2214" stroke="#006D69" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="2631,2214 2617.1550515345534,2208.227877167876 2617.1550515345534,2219.772122832124 2631,2214" stroke="#006D69" stroke-width="1" stroke-linejoin="round" fill="#006D69" stroke-dasharray="none"/>
+<ellipse cx="2493" cy="2214" rx="4" ry="4" fill="#006D69" stroke="#006D69" stroke-width="2"/>
+<text x="2493" y="2250" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">28.169</text>
+<text x="2641" y="2190" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#006D69" text-anchor="middle">paid</text>
+<polyline points="2650,2214 2779,2214" stroke="#006D69" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="2779,2214 2765.1550515345534,2208.227877167876 2765.1550515345534,2219.772122832124 2779,2214" stroke="#006D69" stroke-width="1" stroke-linejoin="round" fill="#006D69" stroke-dasharray="none"/>
+<ellipse cx="2641" cy="2214" rx="4" ry="4" fill="#006D69" stroke="#006D69" stroke-width="2"/>
+<text x="2641" y="2250" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">44.490</text>
+<text x="2789" y="2190" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#006D69" text-anchor="middle">published</text>
+<polyline points="2798,2214 2927,2214" stroke="#006D69" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="2927,2214 2913.1550515345534,2208.227877167876 2913.1550515345534,2219.772122832124 2927,2214" stroke="#006D69" stroke-width="1" stroke-linejoin="round" fill="#006D69" stroke-dasharray="none"/>
+<ellipse cx="2789" cy="2214" rx="4" ry="4" fill="#006D69" stroke="#006D69" stroke-width="2"/>
+<text x="2789" y="2250" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">45.098</text>
+<text x="2937" y="2190" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#006D69" text-anchor="middle">received</text>
+<polyline points="2946,2214 3075,2214" stroke="#006D69" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="3075,2214 3061.1550515345534,2208.227877167876 3061.1550515345534,2219.772122832124 3075,2214" stroke="#006D69" stroke-width="1" stroke-linejoin="round" fill="#006D69" stroke-dasharray="none"/>
+<ellipse cx="2937" cy="2214" rx="4" ry="4" fill="#006D69" stroke="#006D69" stroke-width="2"/>
+<text x="2937" y="2250" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">45.125</text>
+<text x="3085" y="2190" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#006D69" text-anchor="middle">active</text>
+<polyline points="3094,2214 3223,2214" stroke="#006D69" stroke-width="3.4" stroke-linejoin="round" fill="none" stroke-dasharray="none"/>
+<polyline points="3223,2214 3209.1550515345534,2208.227877167876 3209.1550515345534,2219.772122832124 3223,2214" stroke="#006D69" stroke-width="1" stroke-linejoin="round" fill="#006D69" stroke-dasharray="none"/>
+<ellipse cx="3085" cy="2214" rx="4" ry="4" fill="#006D69" stroke="#006D69" stroke-width="2"/>
+<text x="3085" y="2250" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">50.187</text>
+<text x="3233" y="2190" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#006D69" text-anchor="middle">ack</text>
+<ellipse cx="3233" cy="2214" rx="4" ry="4" fill="#006D69" stroke="#006D69" stroke-width="2"/>
+<text x="3233" y="2250" font-family="Courier New,monospace" font-weight="700" font-size="19" fill="#102C42" text-anchor="middle">50.189</text>
+<text x="2863" y="2281" font-family="Arial,sans-serif" font-weight="400" font-size="18" fill="#456175" text-anchor="middle">21:25 UTC  /  секунды и миллисекунды  /  учебный IP 10.0.84.186</text>
+</g>
+<text x="47" y="2349" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#102C42" text-anchor="start">Стенд Windows  •  k3d-hosting-final-server-0  •  172.18.0.3  •  все поды зависят от одного ноутбука</text>
+<text x="3323" y="2349" font-family="Arial,sans-serif" font-weight="400" font-size="19" fill="#456175" text-anchor="end">Источники   /   kubectl get pods,svc,endpoints,nodes    •    scripts/final    •    nginx    •    haproxy    •    services    •    monitoring    •    Splunk</text>
+</svg>

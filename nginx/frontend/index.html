@@ -1,356 +1,1107 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hosting Service</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
-    <style>
-        .hidden { display: none !important; }
-        nav { margin-bottom: 1rem; }
-        nav ul { list-style: none; display: flex; gap: 1rem; padding: 0; }
-        nav a { cursor: pointer; text-decoration: underline; }
-        .plan-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
-        .plan-card { border: 1px solid var(--pico-muted-border-color); border-radius: 8px; padding: 1.5rem; text-align: center; }
-        .plan-card h3 { margin-bottom: 0.5rem; }
-        .plan-card .price { font-size: 1.5rem; font-weight: bold; color: var(--pico-primary); }
-        .plan-card .specs { margin: 1rem 0; font-size: 0.9rem; }
-        .status-badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 0.85rem; font-weight: 600; }
-        .status-active { background: #d4edda; color: #155724; }
-        .status-pending, .status-provisioning { background: #fff3cd; color: #856404; }
-        .status-stopped { background: #f8d7da; color: #721c24; }
-        .status-restarting { background: #cce5ff; color: #004085; }
-        table { width: 100%; }
-        .btn-group { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-        .btn-group button { font-size: 0.8rem; padding: 4px 10px; }
-        .notification { padding: 1rem; border-radius: 4px; margin-bottom: 1rem; }
-        .notification.success { background: #d4edda; color: #155724; }
-        .notification.error { background: #f8d7da; color: #721c24; }
-        .notification.info { background: #cce5ff; color: #004085; }
-        #order-section { max-width: 500px; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f9fc">
+  <title>Hosting Service</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2300638c' d='M1 22l15-8 15 8-15 8z'/%3E%3Cpath fill='%230087b5' d='M1 16l15-8 15 8-15 8z'/%3E%3Cpath fill='%231bb5df' d='M1 10l15-8 15 8-15 8z'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink:#142f43; --muted:#51687b; --blue:#00638c; --hover:#004f74;
+      --line:#d6e2eb; --paper:#f6f9fc; --pale:#e7f4fb; --green:#007258;
+      --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+    }
+    * {box-sizing:border-box}
+    body {margin:0; color:var(--ink); background:var(--paper); font:16px/1.5 var(--font); -webkit-font-smoothing:antialiased}
+    button,input,select {font:inherit; color:inherit}
+    button {padding:0; border:0; background:none; cursor:pointer; font-weight:550; transition:background .18s,color .18s,transform .28s cubic-bezier(.2,.8,.25,1.3),box-shadow .2s}
+    button:active:enabled {transform:translateY(2px) scale(.985); transition-duration:70ms}
+    .btn:active:enabled {box-shadow:inset 0 3px 6px #002c4930}
+    button:disabled {opacity:.5; cursor:default}
+    button:focus-visible,summary:focus-visible,a:focus-visible,input[type=checkbox]:focus-visible {outline:3px solid #0698cd; outline-offset:3px}
+    svg {display:block}
+    .icon {width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round}
+    [hidden],.hidden {display:none!important}
+    p,h1,h2,h3,dl,dd {margin:0}
+    h1,h2,h3,.brand {letter-spacing:-.035em; line-height:1.17}
+    h1,h2 {font-size:clamp(32px,3vw,42px); font-weight:660}
+    h3 {font-size:21px; font-weight:620}
+    .subtle {color:var(--muted); line-height:1.55}
+    .btn,.tool,.brand,.controls,.spec,.row {display:flex; align-items:center; gap:10px}
+    .btn {position:relative; overflow:hidden; padding:11px 18px; border-radius:10px; min-height:46px; justify-content:center; font-size:15px; font-weight:600; background:var(--blue); color:white}
+    .wave {position:absolute; pointer-events:none; background:currentColor; border-radius:50%; aspect-ratio:1; translate:-50% -50%}
+    .btn:hover:enabled {background:var(--hover); box-shadow:0 4px 10px #00466920}
+    .secondary {color:var(--blue); background:white; border:1px solid #bed3df}
+    .secondary:hover:enabled,.tool:hover:enabled {background:var(--pale); color:var(--hover); box-shadow:none}
+    .link {color:var(--blue); font-weight:650}
+    .link:hover {text-decoration:underline; text-underline-offset:3px}
+    .tool {gap:7px; color:#38576a; padding:9px 11px; font-size:14px; border-radius:8px}
+    .tool .icon {width:18px; height:18px}
+    .brand {font-size:23px; font-weight:680; color:#11374e; white-space:nowrap; gap:11px}
+    .brand svg {width:37px; height:37px}
+    label {font-size:14px; font-weight:560}
+    input:not([type=checkbox]),select {
+      width:100%; min-width:0; height:50px; border:1px solid #c1d2dd; border-radius:10px;
+      padding:0 14px; color:var(--ink); font-size:16px; font-weight:400;
+      outline:none; background:white; transition:border .2s,box-shadow .2s
+    }
+    select {display:block; margin-top:7px}
+    input:not([type=checkbox]):focus,select:focus {border-color:#007dad; box-shadow:0 0 0 4px #0e92c318}
+    input::placeholder {color:#8294a2}
+    .field {display:grid; gap:7px}
+    .field-box {position:relative; display:flex; align-items:center; color:#688194}
+    .field-box>.icon {position:absolute; left:16px; pointer-events:none; transition:color .2s,transform .24s}
+    .field-box:focus-within>.icon {transform:translateY(-1px) scale(1.1)}
+    .field-box input:not([type=checkbox]) {height:54px; padding:0 48px 0 47px}
+    .field-box:focus-within {color:var(--blue)}
+    .field-box button {position:absolute; right:6px; padding:10px; border-radius:8px}
+    .field-box button:hover {background:var(--paper); color:var(--ink)}
+    .form-note {margin-top:7px; font-size:13px; color:var(--muted)}
+    .notice {display:flex; align-items:center; font-size:15px; gap:10px; overflow-wrap:anywhere; padding:14px 16px; border-radius:10px; margin-bottom:22px; background:#e3f2fc; color:#09577d}
+    .notice.success {background:#ddf6ee; color:#04634e}
+    .notice.error {background:#ffefeb; color:#9d342a}
+    .notice:empty {display:none}
+    #notification-auth {font-size:14px; margin:0 0 18px}
+    /* Sign-in spread */
+    body:has(#auth-section:not([hidden])) {background:white}
+    #auth-section {display:grid; grid-template-columns:51fr 49fr; padding:18px; min-height:100vh; min-height:100svh}
+    .showcase {
+      isolation:isolate; display:grid; grid-template-rows:auto minmax(355px,1fr) auto; position:relative;
+      overflow:hidden; padding:clamp(32px,3.55vw,66px); border-radius:24px;
+      background:radial-gradient(ellipse at 42% 34%,#f7fdff 0%,transparent 62%),linear-gradient(148deg,#eaf6ff 3%,#d1ebfa 60%,#b5def6 110%);
+    }
+    .showcase:before {
+      content:""; position:absolute; inset:0; z-index:-1;
+      background:radial-gradient(#4795bf40 .95px,transparent 1.1px) 0 0/19px 19px;
+      mask-image:linear-gradient(transparent 2%,black 28%,black 65%,transparent 88%);
+    }
+    .scene {position:relative; pointer-events:none; z-index:-1}
+    .scene>svg>use,.mobile-scene>use {animation:drift 7s ease-in-out infinite}
+    .scene>svg {position:absolute; top:49%; left:50%; transform:translate(-50%,-50%); height:107%; width:134%; overflow:visible; mask-image:linear-gradient(black 83%,transparent 96%)}
+    .story {max-width:570px}
+    .story h2 {font-size:clamp(28px,2.4vw,40px); color:#103857}
+    .story p {text-wrap:balance; max-width:46ch; font-size:clamp(15px,1.2vw,18px); margin-top:10px; color:#315672; min-height:3em}
+    .tour {display:flex; justify-content:space-between; align-items:center; margin-top:22px}
+    .steps {display:flex; align-items:center; gap:7px}
+    .steps i {width:8px; height:8px; border-radius:8px; background:#7badc8; transition:width .3s,background .3s}
+    .steps i.selected {width:26px; background:var(--blue)}
+    .tour button {display:grid; place-items:center; width:42px; height:42px; border-radius:50%; border:1px solid #78adca; color:#114e72}
+    .tour button:hover {background:#ffffff80}
+    .auth-panel {display:grid; grid-template-rows:auto 1fr auto; padding:clamp(16px,2vw,36px) clamp(28px,3vw,50px)}
+    .utilities {display:flex; align-items:center; gap:8px; justify-content:end}
+    .utilities .tool+.tool {margin-left:4px}
+    .auth-content {width:min(100%,406px); align-self:center; justify-self:center; padding:36px 0 46px}
+    .auth-content h1 {font-size:clamp(36px,3.1vw,46px); letter-spacing:-.047em}
+    .auth-content .subtle {margin:11px 0 32px; font-size:16px}
+    .auth-content .field+.field {margin-top:21px}
+    #auth-form .btn {margin-top:28px; height:53px; width:100%; font-size:16px}
+    .auth-switch {text-align:center; font-size:15px; color:var(--muted); margin-top:24px}
+    .auth-switch .link {margin-left:4px; padding:4px}
+    .training {font-size:13px; display:flex; gap:8px; align-items:center; justify-content:center; color:#62798a}
+    .training .icon {width:17px}
+    .mobile-brand {display:none}
+    .server dd {overflow-wrap:anywhere}
+    dialog {color:var(--ink); border:0; border-radius:18px; width:min(440px,93vw); padding:28px; box-shadow:0 20px 80px #15334b30}
+    dialog::backdrop {background:#122c4350; backdrop-filter:blur(4px)}
+    dialog h2 {font-size:25px}
+    dialog p {margin-top:18px; color:var(--muted); font-size:15px}
+    dialog .row {justify-content:space-between}
+    .motion-choice {margin-top:22px; border-top:1px solid var(--line); padding-top:16px; cursor:pointer}
+    /* The three tray positions match the plan illustrations. */
+    .tray {transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+    .tray.top {transform:translateY(var(--top,-164px))}
+    .tray.middle {transform:translateY(var(--mid,-82px))}
+    .scene[data-slide="1"] {--top:-118px; --mid:-59px}
+    .scene[data-slide="2"] {--top:-186px; --mid:-93px}
+    .led {animation:blink 4.2s ease-in-out infinite}
+    .mini .led {animation:none}
+    .flow {animation:signal 6s linear infinite; stroke-dasharray:9 180; stroke-width:3}
+    dialog[open] {animation:appear .32s ease-out}
+    dialog[open]::backdrop {animation:fade-in .25s ease-out}
+    @keyframes fade-in {from {opacity:0}}
+    @keyframes drift {50% {transform:translateY(-8px)}}
+    .installing .mini use {animation:mount 2.4s ease-in-out infinite}
+    .installing .mini use:nth-child(2) {animation-delay:.16s}
+    .installing .mini use:nth-child(3) {animation-delay:.32s}
+    @keyframes mount {0%,62%,100% {transform:none} 32% {transform:translateY(-46px)}}
+    .installing .progress {width:min(230px,88%); height:4px; background:var(--pale); border-radius:3px; overflow:hidden; margin-top:10px}
+    .progress::before {content:""; display:block; height:100%; width:42%; background:var(--blue); border-radius:inherit; animation:scan 1.65s ease-in-out infinite alternate}
+    @keyframes scan {to {transform:translateX(138%)}}
+    .server dt {font-size:14px}
+    .spinner {width:17px; height:17px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; flex:none; animation:turn .8s linear infinite}
+    button[aria-busy=true] {opacity:.82; cursor:wait}
+    .btn[aria-busy=true]>.icon {display:none}
+    body[data-busy]::before {content:""; position:fixed; inset:0 0 auto; height:3px; background:var(--blue); pointer-events:none; z-index:5; transform-origin:left; animation:loading 6s .12s cubic-bezier(.08,.72,.25,1) both}
+    @keyframes loading {from {transform:scaleX(0)} to {transform:scaleX(.94)}}
+    @keyframes signal {to {stroke-dashoffset:-378}}
+    @keyframes blink {0%,15%,24%,100% {opacity:1} 20%,70% {opacity:.35}}
+    @keyframes appear {from {opacity:0; transform:translateY(5px)} to {opacity:1; transform:none}}
+    @keyframes turn {to {transform:rotate(360deg)}}
+    @keyframes settle {from {opacity:0; transform:translateY(-50px)} to {opacity:1; transform:none}}
+    .assembly {animation:settle .88s cubic-bezier(.15,.83,.3,1) backwards}
+    /* Workspace */
+    .bar {background:white; border-bottom:1px solid var(--line)}
+    .wrap {width:min(1140px,91vw); margin:auto}
+    .bar .wrap {display:flex; align-items:center; gap:clamp(16px,3vw,48px); min-height:80px}
+    .bar .brand {font-size:clamp(16px,4.7vw,21px)}
+    nav {display:flex; align-self:stretch; gap:24px}
+    nav button {display:flex; gap:8px; align-items:center; color:var(--muted); font-size:15px; font-weight:530; border-bottom:3px solid transparent; padding:3px 2px 0}
+    nav button:hover,nav [aria-current] {color:var(--blue)}
+    nav [aria-current] {position:relative}
+    nav [aria-current]::after {
+      content:""; position:absolute; inset:auto 0 -3px; height:3px; border-radius:3px; background:var(--blue);
+      transform-origin:left; animation:slide-tab .4s cubic-bezier(.2,.85,.25,1)
+    }
+    @keyframes slide-tab {from {transform:translateX(var(--from-x,0)) scaleX(var(--from-width,0))}}
+    .account {display:flex; align-items:center; margin-left:auto; gap:10px; min-width:0}
+    #user-info {text-overflow:ellipsis; white-space:nowrap; overflow:hidden; max-width:210px; font-size:14px; color:var(--muted)}
+    .workspace {padding:clamp(32px,5vw,68px) 0}
+    .page-title {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:30px}
+    .page-title p {margin-top:8px}
+    .box {background:white; border:1px solid var(--line); border-radius:18px}
+    .plan-cards {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px}
+    .plan-card {position:relative; padding:clamp(20px,2.15vw,32px); transition:border-color .22s,box-shadow .32s}
+    .plan-card .mini use {transition:transform .45s cubic-bezier(.22,.85,.25,1)}
+    @media (hover:hover) {
+      .plan-card:hover {border-color:#85b4cd; box-shadow:0 12px 30px #12567a11}
+      .plan-card:hover .mini use {transform:translateY(-13px)}
+      .plan-card:hover .mini use:nth-child(2) {transform:translateY(-35px)}
+      .plan-card:hover .mini use:nth-child(3) {transform:translateY(-57px)}
+      .btn:hover:enabled:not(:active) {transform:translateY(-2px)}
+    }
+    .mini {width:112px; max-width:42%; flex:none; overflow:visible}
+    .plan-card .mini {margin:-5px -5px 0 auto}
+    .plan-card .row {justify-content:space-between}
+    .price {display:flex; align-items:baseline; gap:6px; color:var(--muted); font-size:14px; margin-top:8px}
+    .price strong {font-size:32px; letter-spacing:-.055em; line-height:1.2; color:var(--ink)}
+    .specs {margin:26px 0; border-top:1px solid var(--line); padding-top:20px; display:grid; gap:15px}
+    .spec {gap:12px; font-size:15px}
+    .spec .icon,.server .icon {color:var(--blue)}
+    .spec dd {margin-left:auto; font-weight:600}
+    .spec dt {color:var(--muted)}
+    .plan-card .btn {width:100%}
+    #page-order {width:min(600px,100%); margin:auto}
+    #page-order h2 {margin:16px 0 22px}
+    .workspace:has(#page-order:not([hidden])) {padding:28px 0 34px}
+    #app-section:has(#page-order:not([hidden])) footer {display:none}
+    #order-section {padding:clamp(22px,4vw,38px)}
+    #order-section .row {justify-content:space-between}
+    #order-section .specs {margin-top:18px}
+    #order-section .btn {width:100%; margin-top:26px}
+    #order-section .training {margin-top:16px}
+    .total {display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--line); padding-top:21px}
+    .total strong {font-size:26px; letter-spacing:-.04em}
+    #servers-container {display:grid; gap:18px}
+    .server {padding:25px 28px}
+    .server-details {display:grid; grid-template-columns:minmax(230px,1.5fr) minmax(158px,1fr) 1fr auto; gap:20px; align-items:center}
+    .server h3 {font-size:18px; letter-spacing:-.02em; overflow-wrap:anywhere}
+    .server .mini {width:65px}
+    .server small {color:var(--muted); font-size:13px}
+    .server dd {font-size:15px; font-weight:540; margin-top:3px}
+    .server-actions {margin-top:22px; padding-top:18px; border-top:1px solid var(--line); display:flex; gap:12px; flex-wrap:wrap}
+    .server-actions .btn {min-height:40px; padding:9px 16px; font-size:14px}
+    .server-actions button:last-child {margin-left:auto}
+    .status {display:inline-flex; align-items:center; gap:8px; font-size:14px; border-radius:20px; background:#fff3dc; color:#835200; padding:6px 12px; font-weight:550; justify-self:start}
+    .status:before {content:""; width:7px; height:7px; background:currentColor; border-radius:50%}
+    .status-active {background:#def6ed; color:var(--green)}
+    .status-stopped {background:#edf1f5; color:var(--muted)}
+    .empty {display:grid; justify-items:center; text-align:center; gap:14px; padding:46px 22px}
+    .empty .mini {margin:0 0 10px}
+    .empty .btn {margin-top:10px}
+    .access-grid {display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start}
+    .access-grid .box {padding:28px; display:grid; gap:20px; min-width:0}
+    #new-role {border-top:1px solid var(--line); padding-top:22px; display:grid; gap:14px; margin-top:4px}
+    #rights label {display:flex; align-items:center; justify-content:space-between; cursor:pointer; gap:12px; min-height:52px; border-top:1px solid var(--line); font-size:15px; font-weight:500}
+    input[type=checkbox] {appearance:none; width:41px; height:24px; padding:3px; border-radius:30px; background:#b1bfcb; transition:background .18s; cursor:pointer}
+    input[type=checkbox]:checked {background:var(--blue)}
+    input[type=checkbox]:before {content:""; display:block; width:18px; height:18px; background:white; border-radius:50%; transition:transform .18s}
+    input[type=checkbox]:checked:before {transform:translateX(17px)}
+    input[type=checkbox]:disabled {opacity:.55; cursor:default}
+    #app-section footer {padding:0 20px 30px}
+    @media(max-width:1050px) {
+      .brand {font-size:20px}
+      .bar .wrap {gap:20px}
+      nav {gap:14px}
+      nav .icon {display:none}
+      #user-info {max-width:130px}
+      .plan-card .mini {max-width:32%}
+      .server-details {grid-template-columns:1.4fr 1fr 1fr}
+      .server-details>.row {grid-column:span 2}
+      .server-details>.status {grid-column:3;grid-row:1;justify-self:end}
+    }
+    @media(max-width:850px) {
+      #auth-section {grid-template-columns:1fr; grid-template-rows:1fr; padding:0}
+      .showcase {display:none}
+      .auth-panel {padding:22px clamp(22px,7vw,68px) 26px}
+      .mobile-brand {display:flex; margin-right:auto}
+      .auth-content {padding:24px 0 38px}
+      .utilities {gap:4px}
+      .utilities .tool {padding:8px}
+      .mobile-scene {
+        width:100%; height:clamp(110px,16svh,148px); overflow:hidden; pointer-events:none;
+        margin-bottom:22px; border-radius:14px; background:linear-gradient(115deg,#edf9ff,#cce8f8)
+      }
+      .bar .wrap {flex-wrap:wrap; padding-top:16px; gap:12px}
+      .account {max-width:55%}
+      nav {order:3; width:100%; min-height:48px; gap:24px}
+      nav .icon {display:block}
+      .plan-cards,.access-grid {grid-template-columns:1fr}
+      .plan-card .mini {max-width:42%}
+      .plan-cards {max-width:560px; margin:auto}
+    }
+    @media(min-width:851px) {.mobile-scene {display:none}}
+    @media(max-width:620px) {
+      .brand {font-size:18px; gap:7px}
+      .brand svg {width:30px; height:30px}
+      .tool .tool-text,#user-info {display:none}
+      .account {gap:2px}
+      .bar .wrap {gap:5px}
+      nav {gap:18px}
+      nav button {font-size:14px; gap:5px}
+      nav .icon {width:16px}
+      .auth-content h1 {font-size:32px}
+      .auth-content .subtle {margin:8px 0 23px}
+      .auth-content {padding-bottom:32px}
+      .auth-switch {margin-top:15px}
+      .training {font-size:12px}
+      .page-title {margin-bottom:20px}
+      .server {padding:18px}
+      .server-details {grid-template-columns:1fr 1fr; align-items:start; gap:16px}
+      .server-details>.row {grid-column:span 2}
+      .server-details>.status {grid-column:span 2; grid-row:auto; justify-self:start}
+      .server-actions {display:grid; grid-template-columns:1fr 1fr; gap:8px}
+      .server-actions .btn {padding:10px 4px; font-size:13px; gap:5px}
+      .server-actions button:last-child {margin:0; grid-column:1/-1}
+      .access-grid .box {padding:20px}
+    }
+    @media(max-width:420px) {
+      nav .icon {display:none}
+      nav {gap:14px}
+      .account .tool {padding:9px 6px}
+      .server-details dt {font-size:13px}
+    }
+    @media(max-width:365px) {
+      .brand {font-size:16px}
+      .auth-panel {padding:16px 18px 22px}
+      .server-actions .btn {padding:10px 0; gap:4px}
+      .server-actions .icon {width:15px}
+    }
+    @media(max-height:700px) and (max-width:850px) {
+      .mobile-scene {display:none}
+    }
+    html[data-motion="off"] *,html[data-motion="off"] *::before,
+    html[data-motion="off"] *::after,html[data-motion="off"] dialog::backdrop {animation:none!important; transition:none!important}
+    html[data-motion="off"] :is(button,.field-box>.icon,.plan-card .mini use) {transform:none!important}
+  </style>
 </head>
 <body>
-    <main class="container">
-        <h1>🖥️ Hosting Service</h1>
+  <!-- The illustrations, symbols and icons travel with the HTML in a single request. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="top-metal" x2=".95" y2=".6">
+        <stop stop-color="#f8fdff"/><stop offset=".46" stop-color="#edf9ff"/><stop offset="1" stop-color="#99ccee"/>
+      </linearGradient>
+      <linearGradient id="face" x2="1" y2=".1">
+        <stop stop-color="#1b6999"/><stop offset=".36" stop-color="#084a79"/><stop offset="1" stop-color="#063052"/>
+      </linearGradient>
+      <linearGradient id="side">
+        <stop stop-color="#063154"/><stop offset=".15" stop-color="#1374a7"/><stop offset="1" stop-color="#329bc9"/>
+      </linearGradient>
+      <linearGradient id="glass">
+        <stop stop-color="#169ed8"/><stop offset=".42" stop-color="#78faff"/><stop offset=".6" stop-color="#15e0fb"/><stop offset="1" stop-color="#0e84c0"/>
+      </linearGradient>
+      <linearGradient id="edge">
+        <stop stop-color="#a9d8ec"/><stop offset=".58" stop-color="#7cafd2"/><stop offset=".61" stop-color="#4999c7"/><stop offset="1" stop-color="#a7e4ff"/>
+      </linearGradient>
+      <linearGradient id="enamel" x2="0.5" y2="1">
+        <stop stop-color="#44c3ed"/><stop offset="1" stop-color="#00638c"/>
+      </linearGradient>
+      <radialGradient id="halo">
+        <stop stop-color="#0e739f" stop-opacity=".51"/><stop offset="1" stop-color="#117bb2" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="vents" width="6" height="8" patternUnits="userSpaceOnUse">
+        <rect x="1" y=".5" width="3.3" height="6" rx="1.5" fill="#022645" stroke="#4089aa" stroke-width=".58"/>
+      </pattern>
+      <pattern id="fins" width="5.6" height="32" patternUnits="userSpaceOnUse">
+        <rect width="2.4" height="32" rx="1.2" fill="#034673"/>
+        <path stroke="#59badc" stroke-width=".85" d="M3 0V32"/>
+      </pattern>
+      <pattern id="floor" width="96" height="48" patternUnits="userSpaceOnUse">
+        <path d="M0 24 48 0 96 24 48 48Z" fill="none" stroke="#7ab5d6" stroke-width="1"/>
+      </pattern>
+      <g id="mark">
+        <path d="M1 22 16 14 31 22 16 30Z" fill="#005681"/>
+        <path d="M1 16 16 8 31 16 16 24Z" fill="#0185b7" stroke="#e0f6ff" stroke-width="1.3"/>
+        <path d="M1 10 16 2 31 10 16 18Z" fill="url(#enamel)" stroke="#e0f6ff" stroke-width="1.3"/>
+      </g>
+      <path id="plate" d="M-193-24-49-96Q-40-100-31-96L193 16Q201 20 193 24L49 96Q40 100 31 96L-193-16Q-201-20-193-24Z"/>
+      <path id="rim" d="M-197-20V-9Q-197-6-193-5L31 107Q40 111 49 107L193 35Q197 33 197 31V20L41 95Z"/>
+      <g id="disk">
+        <rect width="40" height="27" y="0" rx="3.2" fill="#0e5782" stroke="#022c4d" stroke-width="1.6"/>
+        <rect x="3" y="3" width="34" height="21" rx="2" fill="#073858"/>
+        <path stroke="#276a8d" stroke-width="2.5" stroke-linecap="round" d="M9 10h22M9 16h22"/>
+        <circle cx="35" cy="21" r="1.3" fill="#42f8ed"/>
+      </g>
+      <g id="rack">
+        <!-- Rounded metal enclosure, drive bays, LEDs and side vents. -->
+        <use href="#rim" y="40" fill="#07416d" stroke="#005085" stroke-width="1.1"/>
+        <path d="M-197-17V38Q-197 42-192 44L30 155Q35 157 40 157V96Z" fill="url(#face)"/>
+        <path d="M40 157Q45 157 50 155L192 84Q197 81 197 78V22L40 95Z" fill="url(#side)"/>
+        <use href="#rim" y="43" fill="url(#glass)" stroke="#2fe4ff" stroke-width="1.5"/>
+        <use href="#rim" y="38" fill="url(#face)"/>
+        <use href="#rim" y="34" fill="#00315a" opacity=".8"/>
+        <g transform="matrix(1 .5 0 1 -197 -20)">
+          <rect x="7" y="12" width="222" height="36" rx="5" fill="#083559" stroke="#27799f"/>
+          <rect x="14" y="16" width="56" height="28" fill="url(#vents)"/>
+          <use href="#disk" x="80" y="16"/>
+          <use href="#disk" x="124" y="16"/>
+          <g fill="#46f7e1">
+            <circle cx="181" cy="30" r="3.4"/>
+            <circle cx="192" cy="30" r="3.4" class="led"/>
+          </g>
+          <circle cx="211" cy="30" r="8" fill="#092344" stroke="#3697c3" stroke-width="1.2"/>
+          <path d="M211 25v5m-3-3a4.5 4.5 0 1 0 6 0" fill="none" stroke="#8aeaff" stroke-width="1.3" stroke-linecap="round"/>
+        </g>
+        <g transform="matrix(1 -.5 0 1 40 100)">
+          <rect x="11" y="14" width="134" height="29" fill="url(#fins)"/>
+          <path d="M9 10H146M9 46H146" stroke="#70d2ec" stroke-opacity=".4"/>
+        </g>
+        <use href="#rim" fill="url(#edge)" stroke="#75c5e1" stroke-width="1"/>
+        <use href="#plate" fill="url(#top-metal)" stroke="white" stroke-width="2.5"/>
+        <use href="#plate" transform="scale(.886)" fill="none" stroke="#77b3d2" stroke-width="1.1" opacity=".7"/>
+        <g transform="matrix(1 .5 -1 .5 -40 -100)">
+          <path d="M24 28h68m-68 5h42m152 98h-31m31 5h-54" stroke="#82b3cd" stroke-width="2" opacity=".58"/>
+          <g fill="#82b7cf"><circle cx="13" cy="11" r="2"/><circle cx="226" cy="11" r="2"/><circle cx="226" cy="149" r="2"/><circle cx="13" cy="149" r="2"/></g>
+        </g>
+        <use href="#mark" transform="translate(-51 -34) scale(3.2 2.15)"/>
+      </g>
+      <g id="glow">
+        <use href="#plate" y="-10" fill="#5cf1ff" stroke="#bcffff" stroke-width="4" opacity=".7"/>
+        <use href="#plate" y="-19" fill="#11bdf0" opacity=".48"/>
+      </g>
+      <g id="network" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M-120 216 22 287 105 287 225 347M-100 244 24 306 88 306 210 367M-85 539 98 447 136 447 246 392M-85 561 118 460 183 460 275 414M170 641 170 570 318 496 318 455M497 615V544L424 508V452M798 572 615 481 615 448 528 405M845 574 641 472 641 441 539 390M843 221 623 331 574 331 481 377M860 173 616 295 566 295 485 335M325 302 260 269 260 226 52 122" id="traces"/>
+      </g>
+      <g id="node">
+        <circle r="11" fill="#168ec9" opacity=".12"/>
+        <circle r="5" stroke="white" stroke-width="2.6" fill="#008ec3"/>
+      </g>
+      <g id="stack">
+        <ellipse rx="282" ry="127" cy="95" fill="url(#halo)"/>
+        <use href="#plate" transform="translate(0 90) scale(1.13)" fill="none" stroke="#3b9cc9" stroke-width="1.1"/>
+        <use href="#plate" transform="translate(0 90) scale(1.065)" fill="none" stroke="#eafdff" stroke-width="2"/>
+        <use href="#rack"/>
+        <use href="#glow"/>
+        <g class="tray middle"><g class="assembly"><use href="#rack"/><use href="#glow"/></g></g>
+        <g class="tray top"><g class="assembly" style="animation-delay:.1s"><use href="#rack"/></g></g>
+      </g>
+      <g id="scene-art">
+        <rect x="-200" y="102" width="1140" height="500" fill="url(#floor)" opacity=".32" mask="url(#fade-grid)"/>
+        <use href="#network" stroke="#66afd6" stroke-width="1.8"/>
+        <use href="#network" stroke="#1488bc" class="flow"/>
+        <use href="#node" x="105" y="287"/><use href="#node" x="98" y="447"/>
+        <use href="#node" x="170" y="570"/><use href="#node" x="497" y="544"/>
+        <use href="#node" x="615" y="448"/><use href="#node" x="623" y="331"/>
+        <use href="#node" x="260" y="226"/>
+        <g transform="translate(370 317)"><use href="#stack"/></g>
+      </g>
+      <linearGradient id="fade" x2="0" y2="1">
+        <stop stop-color="black"/><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="black"/>
+      </linearGradient>
+      <mask id="fade-grid" maskUnits="userSpaceOnUse" x="-200" y="102" width="1140" height="500">
+        <rect x="-200" y="102" width="1140" height="500" fill="url(#fade)"/>
+      </mask>
+      <g id="icons" fill="none" stroke="currentColor">
+        <path id="email-icon" d="M4 5H20Q22 5 22 7V17Q22 19 20 19H4Q2 19 2 17V7Q2 5 4 5ZM3 6l9 7 9-7"/>
+        <path id="lock" d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM7 10V7a5 5 0 1 1 10 0v3M12 14v3"/>
+        <g id="eye"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></g>
+        <path id="eye-off" d="M3 3l18 18M9 5q8-2 13 7l-3 4m-3 2Q8 22 2 12l3-4m5 2a3 3 0 0 0 4 4"/>
+        <path id="left" d="M20 12H4m7-7-7 7 7 7"/>
+        <path id="right" d="M4 12h16m-7-7 7 7-7 7"/>
+        <g id="help"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.8 2.8 0 1 1 4 2.5Q12 12 12 14m0 3v.2"/></g>
+        <g id="globe"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></g>
+        <path id="flask" d="M8 3h8m-6 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/>
+        <path id="logout" d="M11 4H5Q3 4 3 6v12q0 2 2 2h6m-2-8h12m-5-5 5 5-5 5"/>
+        <path id="plans" d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>
+        <path id="servers" d="M3 4h18v6H3zM3 14h18v6H3zM6 7h1m-1 10h1"/>
+        <path id="access" d="M3 5l9-3 9 3v6q0 7-9 11Q3 18 3 11zM8 12l3 3 5-6"/>
+        <path id="cpu" d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>
+        <path id="ram" d="M2 6h20v11H2zM6 10v3m4-3v3m4-3v3m4-3v3M5 17v2m4-2v2m6-2v2m4-2v2"/>
+        <path id="disk-icon" d="M2 14l4-9h12l4 9v5H2zm0 0h20M6 16.5h2"/>
+        <path id="refresh" d="M20 4v5h-5M4 20v-5h5m11-6a8.6 8.6 0 0 0-16-1m0 7a8.6 8.6 0 0 0 16 1"/>
+        <path id="stop" d="M5 5h14v14H5z"/>
+        <path id="start" d="M7 4v16l12-8z"/>
+        <path id="close" d="M6 6l12 12M6 18 18 6"/>
+      </g>
+    </defs>
+  </svg>
+  <main>
+    <section id="auth-section">
+      <aside class="showcase">
+        <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>Hosting Service</div>
+        <div class="scene" id="scene" aria-hidden="true">
+          <svg viewBox="0 0 740 600"><use href="#scene-art"/></svg>
+        </div>
+        <div>
+          <div class="story" id="story" aria-live="polite">
+            <h2 id="story-title"></h2>
+            <p id="story-text"></p>
+          </div>
+          <div class="tour">
+            <div class="steps" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="controls">
+              <button type="button" id="prev" data-icon="left" data-label="Previous slide|Предыдущий слайд"></button>
+              <button type="button" id="next" data-icon="right" data-label="Next slide|Следующий слайд"></button>
+            </div>
+          </div>
+        </div>
+      </aside>
 
-        <!-- Auth section (shown when not logged in) -->
-        <section id="auth-section">
-            <div id="notification-auth"></div>
-            <article>
-                <h2 id="auth-title">Sign In</h2>
-                <form id="auth-form">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" placeholder="user@example.com" required>
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" placeholder="Password" required>
-                    <div class="btn-group">
-                        <button type="submit" id="btn-login">Sign In</button>
-                        <button type="button" id="btn-register" class="secondary">Register</button>
-                    </div>
-                </form>
-            </article>
+      <div class="auth-panel">
+        <div class="utilities">
+          <div class="brand mobile-brand"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>Hosting Service</div>
+          <button type="button" class="tool language" data-icon="globe"><span></span></button>
+          <button type="button" class="tool" data-icon="help" data-label="Help|Помощь" id="help-open"><span class="tool-text" data-ru="Помощь">Help</span></button>
+        </div>
+        <div class="auth-content">
+          <svg class="mobile-scene" viewBox="0 0 740 600" aria-hidden="true"><use href="#scene-art"/></svg>
+          <h1 id="auth-title" data-ru="С возвращением">Welcome back</h1>
+          <p class="subtle" id="auth-subtitle" data-ru="Войдите, чтобы управлять серверами.">Sign in to manage your virtual servers.</p>
+          <div role="status" id="notification-auth" class="notice"></div>
+          <form id="auth-form">
+            <div class="field">
+              <label for="email" data-ru="Электронная почта">Email address</label>
+              <div class="field-box" data-icon="email-icon">
+                <input type="email" id="email" name="email" autocomplete="username" maxlength="255" placeholder="you@example.com" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" aria-describedby="notification-auth" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="password" data-ru="Пароль">Password</label>
+              <div class="field-box" data-icon="lock">
+                <input type="password" id="password" name="password" autocomplete="current-password" minlength="8" required>
+                <button type="button" id="toggle-password" data-icon="eye" data-label="Show password|Показать пароль"></button>
+              </div>
+            </div>
+            <p id="password-help" class="form-note" data-ru="От 8 до 72 байт. Для учебного аккаунта выберите новый пароль." hidden>Use 8 to 72 bytes. Choose a new password for this training account.</p>
+            <button type="submit" class="btn" id="btn-login" data-ru="Войти">Sign in</button>
+            <div class="auth-switch">
+              <span id="switch-text" data-ru="Ещё нет аккаунта?">Don’t have an account?</span>
+              <button type="button" class="link" id="btn-register" data-ru="Регистрация">Register</button>
+            </div>
+          </form>
+        </div>
+        <div class="training" data-icon="flask"><span data-ru="Учебный стенд. Оплата и выдача VPS имитируются.">Training environment. Payments and VPS setup are simulated.</span></div>
+      </div>
+    </section>
+    <section id="app-section" hidden>
+      <header class="bar">
+        <div class="wrap">
+          <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>Hosting Service</div>
+          <nav>
+            <button data-page="plans" data-icon="plans"><span data-ru="Тарифы">Plans</span></button>
+            <button data-page="servers" data-icon="servers"><span data-ru="Мои серверы">My Servers</span></button>
+            <button data-page="admin" data-icon="access" id="admin-link" hidden><span data-ru="Доступ">Access</span></button>
+          </nav>
+          <div class="account">
+            <span id="user-info"></span>
+            <button class="tool language" data-icon="globe"><span></span></button>
+            <button class="tool" id="logout-btn" data-icon="logout" data-label="Log out|Выйти"><span class="tool-text" data-ru="Выйти">Log out</span></button>
+          </div>
+        </div>
+      </header>
+      <div class="wrap workspace">
+        <div role="status" id="notification-app" class="notice"></div>
+        <section id="page-plans" hidden>
+          <div class="page-title"><div>
+            <h2 data-ru="Выберите тариф VPS">Choose a VPS plan</h2>
+            <p class="subtle" data-ru="Сравните ресурсы сервера и стоимость за месяц.">Compare server resources and monthly pricing.</p>
+          </div></div>
+          <div id="plans-container" class="plan-cards"></div>
         </section>
-
-        <!-- App section (shown when logged in) -->
-        <section id="app-section" class="hidden">
-            <nav>
-                <ul>
-                    <li><a onclick="showPage('plans')">📦 Plans</a></li>
-                    <li><a onclick="showPage('servers')">🖥️ My Servers</a></li>
-                    <li><a onclick="logout()">🚪 Logout</a></li>
-                </ul>
-                <small id="user-info"></small>
-            </nav>
-
-            <div id="notification-app"></div>
-
-            <!-- Plans page -->
-            <div id="page-plans">
-                <h2>Available Plans</h2>
-                <div id="plans-container" class="plan-cards"></div>
-            </div>
-
-            <!-- Order page -->
-            <div id="page-order" class="hidden">
-                <h2>Order Confirmation</h2>
-                <article id="order-section">
-                    <div id="order-details"></div>
-                    <button id="btn-pay" onclick="payOrder()">💳 Pay Now</button>
-                </article>
-            </div>
-
-            <!-- Servers page -->
-            <div id="page-servers" class="hidden">
-                <h2>My Servers</h2>
-                <button onclick="loadServers()" class="secondary" style="margin-bottom:1rem;">🔄 Refresh</button>
-                <div id="servers-container"></div>
-            </div>
+        <section id="page-order" hidden>
+          <button class="tool" data-icon="left" id="back-plans"><span data-ru="К тарифам">Back to plans</span></button>
+          <h2 data-ru="Проверьте заказ">Review your order</h2>
+          <article id="order-section" class="box">
+            <div id="order-details"></div>
+            <button id="btn-pay" class="btn" data-ru="Оплатить">Pay Now</button>
+            <div class="training" data-icon="lock"><span data-ru="Учебная оплата. Деньги не спишутся.">Simulated payment. You won’t be charged.</span></div>
+          </article>
         </section>
-    </main>
+        <section id="page-servers" hidden>
+          <div class="page-title">
+            <h2 data-ru="Мои серверы">My Servers</h2>
+            <button id="reload" class="btn secondary" data-icon="refresh"><span data-ru="Обновить">Refresh</span></button>
+          </div>
+          <div id="servers-container"></div>
+        </section>
+        <section id="page-admin" hidden>
+          <div class="page-title"><h2 data-ru="Управление доступом">Access management</h2></div>
+          <div class="access-grid">
+            <div class="box">
+              <h3 data-ru="Назначить роль">Assign a role</h3>
+              <label><span data-ru="Пользователь">User</span><select id="users"></select></label>
+              <label><span data-ru="Роль">Role</span><select id="roles"></select></label>
+              <button id="assign" class="btn" data-ru="Назначить роль" disabled>Assign role</button>
+              <form id="new-role">
+                <label for="role-name" data-ru="Название новой роли">New role name</label>
+                <input required pattern="[a-z][a-z0-9_]{1,39}" placeholder="operator" id="role-name">
+                <button class="btn secondary" data-ru="Создать роль без прав">Create empty role</button>
+              </form>
+            </div>
+            <div class="box">
+              <h3 data-ru="Права роли">Role permissions</h3>
+              <p class="subtle" id="role-help"></p>
+              <div id="rights"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer class="training" data-icon="flask"><span data-ru="Учебный стенд. Оплата и выдача VPS имитируются.">Training environment. Payments and VPS setup are simulated.</span></footer>
+    </section>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="row"><h2 id="guide-title" data-ru="Как начать">Getting started</h2>
+      <button class="tool" id="help-close" data-icon="close" data-label="Close|Закрыть"></button>
+    </div>
+    <p data-ru="Для регистрации укажите учебный адрес почты и новый пароль. Подтверждение по почте не требуется.">Register with a test email and a new password. No email verification is required.</p>
+    <p data-ru="Выберите тариф и оплатите заказ. Когда установка завершится, сервер появится в разделе «Мои серверы».">Choose a plan and pay for the order. Once setup finishes, your VPS appears in My Servers.</p>
+    <p data-ru="С одного IP доступны 10 запросов в минуту. Если достигнут лимит, дождитесь указанного времени.">The site allows 10 requests per IP per minute. If you reach the limit, wait for the time shown before trying again.</p>
+    <label class="row motion-choice"><span data-ru="Анимации">Animations</span><input type="checkbox" id="motion"></label>
+  </dialog>
+  <script>
+    const byId = id => document.getElementById(id);
+    const all = selector => document.querySelectorAll(selector);
+    const svgNS = 'http://www.w3.org/2000/svg';
+    let ru = (localStorage.getItem('language') || navigator.language).startsWith('ru');
+    const t = (en, russian) => ru ? russian : en;
+    let token = sessionStorage.getItem('token');
+    let slide = 0, signup = false, currentPage, timer, order, selectedPlan;
+    let roles = [], users = [], plans = [], servers = [];
+    let busy = false;
 
-    <script>
-        const API_BASE = '';
-        let token = localStorage.getItem('jwt_token');
-        let currentOrderId = null;
-        let currentServerId = null;
-        let pollInterval = null;
+    // Follow the system until the visitor chooses a setting in Help.
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const motion = byId('motion');
+    function syncMotion() {
+      motion.checked = (localStorage.getItem('motion') || (reduced.matches?'off':'on')) === 'on';
+      document.documentElement.dataset.motion = motion.checked?'on':'off';
+      if (!motion.checked) document.getAnimations().forEach(a=>a.cancel());
+    }
+    reduced.addEventListener('change',syncMotion);
+    motion.onchange = () => {
+      localStorage.setItem('motion',motion.checked?'on':'off');
+      syncMotion();
+    };
+    syncMotion();
 
-        // ==================== AUTH ====================
-        function authHeaders() {
-            return { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` };
+    // Motion never delays a request or controls when a button becomes usable.
+    function play(node,frames,duration,delay=0) {
+      if (!motion.checked || !node) return;
+      return node.animate(frames,{duration,delay,fill:'backwards',easing:'cubic-bezier(.2,.8,.25,1)'});
+    }
+    function reveal(node,delay=0,x=0,y=14) {
+      play(node,[{opacity:.15,transform:'translate('+x+'px,'+y+'px)'},{opacity:1,transform:'none'}],410,delay);
+    }
+    function assemble(svg) {
+      svg.querySelectorAll('use').forEach((tray,i)=>reveal(tray,i*85,0,-58));
+    }
+    function revealCards(selector) {
+      all(selector).forEach((card,i)=>reveal(card,Math.min(i,4)*65));
+    }
+    function press(event) {
+      const button = event.target.closest('button:enabled');
+      if (!motion.checked || !button) return;
+      play(button,[{scale:'1'},{scale:'.96',offset:.27},{scale:'1.01',offset:.76},{scale:'1'}],320);
+      if (!button.matches('.btn')) return;
+      const rect = button.getBoundingClientRect();
+      const wave = el('span',null,'wave');
+      wave.style.left = event.type==='keydown'?'50%':event.clientX-rect.left+'px';
+      wave.style.top = event.type==='keydown'?'50%':event.clientY-rect.top+'px';
+      wave.style.width = 2*Math.hypot(rect.width,rect.height)+'px';
+      button.append(wave);
+      const pulse = play(wave,[{scale:'.02',opacity:.23},{scale:'1',opacity:0}],550);
+      pulse.onfinish = pulse.oncancel = () => wave.remove();
+    }
+    document.addEventListener('pointerdown',e=>{if (e.isPrimary && e.button===0) press(e)});
+    document.addEventListener('keydown',e=>{if (!e.repeat && ['Enter',' '].includes(e.key)) press(e)});
+
+    function el(tag, text, cls) {
+      const node = document.createElement(tag);
+      if (text != null) node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    }
+    function illustration(viewBox, cls) {
+      const svg = document.createElementNS(svgNS,'svg');
+      svg.setAttribute('viewBox',viewBox);
+      svg.setAttribute('class',cls);
+      svg.setAttribute('aria-hidden','true');
+      return svg;
+    }
+    function use(svg, name, y = 0) {
+      const part = document.createElementNS(svgNS,'use');
+      part.setAttribute('href','#'+name);
+      part.setAttribute('y',y);
+      svg.append(part);
+    }
+    function icon(name) {
+      const svg = illustration('0 0 24 24','icon');
+      use(svg,name);
+      return svg;
+    }
+    function mini(level) {
+      const svg = illustration('-210 -243 420 430','mini');
+      for (let i=0; i<level; i++) use(svg,'rack',-72*i);
+      return svg;
+    }
+    function announce(message, type='info') {
+      clearTimeout(timer);
+      const target = byId(byId('auth-section').hidden ? 'notification-app' : 'notification-auth');
+      target.className = 'notice ' + type;
+      target.textContent = message;
+      if (message) reveal(target,0,0,-7);
+    }
+    function story(direction=0) {
+      const slides = [
+        [t('Virtual private servers','Виртуальные серверы'),
+         t('Choose a plan, set up a server and manage it all from one dashboard.','Выберите тариф, создайте VPS и управляйте серверами в одном кабинете.')],
+        [t('Choose your resources','Подберите ресурсы'),
+         t('Compare three configurations, from a single CPU core to four cores and 4 GB of memory.','Сравните три конфигурации, от одного ядра до четырёх ядер и 4 ГБ памяти.')],
+        [t('Manage your VPS','Управляйте VPS'),
+         t('Start, stop or restart a server and reset its password from My Servers.','В разделе «Мои серверы» можно остановить, запустить и перезагрузить VPS или сбросить пароль.')]
+      ];
+      byId('story-title').textContent = slides[slide][0];
+      byId('story-text').textContent = slides[slide][1];
+      byId('scene').dataset.slide = slide;
+      all('.steps i').forEach((dot,i)=>dot.classList.toggle('selected',slide===i));
+      reveal(byId('story'),0,18*direction,0);
+      if (direction) play(byId('scene'),[{transform:'translateY(0)'},{transform:'translateY(-8px)'},{transform:'none'}],650);
+    }
+    byId('prev').onclick = () => {slide = (slide+2)%3; story(-1)};
+    byId('next').onclick = () => {slide = (slide+1)%3; story(1)};
+    byId('help-open').onclick = () => byId('guide').showModal();
+    byId('help-close').onclick = () => byId('guide').close();
+
+    function describePassword() {
+      const visible = byId('password').type === 'text';
+      const button = byId('toggle-password');
+      button.replaceChildren(icon(visible ? 'eye-off' : 'eye'));
+      button.title = visible ? t('Hide password','Скрыть пароль') : t('Show password','Показать пароль');
+      button.setAttribute('aria-label',button.title);
+    }
+    byId('toggle-password').onclick = () => {
+      byId('password').type = byId('password').type === 'text' ? 'password' : 'text';
+      describePassword();
+      play(byId('toggle-password').firstChild,[{scale:'.6',opacity:0},{scale:'1',opacity:1}],240);
+    };
+    function authMode() {
+      byId('auth-title').textContent = signup ? t('Create account','Регистрация') : t('Welcome back','С возвращением');
+      byId('auth-subtitle').textContent = signup ? t('Use a test email to set up your first VPS.','Укажите учебную почту для заказа первого VPS.') :
+        t('Sign in to manage your virtual servers.','Войдите, чтобы управлять серверами.');
+      byId('switch-text').textContent = signup ? t('Already have an account?','Уже есть аккаунт?') : t('Don’t have an account?','Ещё нет аккаунта?');
+      byId('btn-register').textContent = signup ? t('Sign in','Войти') : t('Register','Регистрация');
+      byId('btn-login').textContent = signup ? t('Create account','Создать аккаунт') : t('Sign in','Войти');
+      byId('password').autocomplete = signup ? 'new-password' : 'current-password';
+      byId('password').placeholder = t('Enter your password','Введите пароль');
+      byId('password-help').hidden = !signup;
+      describePassword();
+    }
+    function translate() {
+      document.documentElement.lang = ru ? 'ru' : 'en';
+      for (const node of all('[data-ru]')) {
+        node.dataset.en ??= node.textContent;
+        node.textContent = t(node.dataset.en,node.dataset.ru);
+      }
+      for (const node of all('[data-label]')) {
+        const label = t(...node.dataset.label.split('|'));
+        node.setAttribute('aria-label',label);
+        node.title = label;
+      }
+      for (const button of all('.language')) {
+        button.querySelector('span').textContent = t('RU','EN');
+        button.title = t('Переключить на русский','Switch to English');
+        button.setAttribute('aria-label',button.title);
+      }
+      authMode();
+      story();
+      if (currentPage==='plans') renderPlans();
+      if (currentPage==='order') renderOrder();
+      if (currentPage==='servers') renderServers();
+      if (currentPage==='admin') rights();
+    }
+    for (const node of all('[data-icon]')) node.prepend(icon(node.dataset.icon));
+    for (const button of all('.language')) button.onclick = () => {
+      if (busy) return;
+      ru = !ru;
+      localStorage.setItem('language',ru?'ru':'en');
+      translate();
+    };
+
+    // Keep requests on the edge origin. All views share the same 10-request window.
+    async function api(path, body, method = body ? 'POST' : 'GET') {
+      const headers = {};
+      if (body) headers['Content-Type'] = 'application/json';
+      if (token) headers.Authorization = 'Bearer ' + token;
+      const response = await fetch('/api/' + path,{method,headers,body:JSON.stringify(body)});
+      if (response.status===429) {
+        const seconds = Number(response.headers.get('Retry-After')) || 60;
+        throw Error(t('Request limit reached. Try again in '+seconds+' seconds.','Лимит запросов исчерпан. Повторите через '+seconds+' с.'));
+      }
+      const data = await response.json().catch(()=>({}));
+      if (!response.ok) {
+        if (response.status===401 && token) logout();
+        const errors = {
+          'Permission denied':'Недостаточно прав',
+          'Invalid email or password':'Неверная почта или пароль',
+          'Already exists':'Такая запись уже существует',
+          'Role already exists':'Эта роль уже существует',
+          'Invalid state':'Команда недоступна в текущем состоянии сервера'
+        };
+        if (typeof data.detail==='string') throw Error(ru && errors[data.detail] || data.detail);
+        throw Error(t('Request failed ('+response.status+'). Check your input.','Ошибка '+response.status+'. Проверьте введённые данные.'));
+      }
+      return data;
+    }
+    async function perform(task,button) {
+      if (busy) return;
+      busy = true;
+      document.body.dataset.busy = '';
+      if (button) {
+        button.disabled = true;
+        button.setAttribute('aria-busy','true');
+        if (button.tagName==='BUTTON') button.prepend(el('span',null,'spinner'));
+      }
+      try { await task(); }
+      catch (error) {
+        announce(error instanceof TypeError ? t('Connection failed. Please try again.','Ошибка соединения. Повторите попытку.') : error.message, 'error');
+      } finally {
+        if (button) {
+          button.querySelector('.spinner')?.remove();
+          button.disabled = false;
+          button.removeAttribute('aria-busy');
         }
+        delete document.body.dataset.busy;
+        busy = false;
+      }
+    }
+    function action(label,fn,symbol,enabled=true) {
+      const b = el('button',label,symbol ? 'btn secondary' : 'btn');
+      b.type='button';
+      if (symbol) b.prepend(icon(symbol));
+      b.disabled = !enabled;
+      b.onclick = () => perform(fn,b);
+      return b;
+    }
+    function logout() {
+      sessionStorage.removeItem('token');
+      token = null;
+      currentPage = null;
+      order = selectedPlan = null;
+      users = []; roles = []; plans = []; servers = [];
+      for(const id of ['user-info','users','roles','rights','plans-container','servers-container','order-details','notification-app'])
+        byId(id).replaceChildren();
+      byId('new-role').reset();
+      byId('user-info').removeAttribute('title');
+      byId('app-section').hidden = true;
+      byId('auth-section').hidden = false;
+      signup=false;
+      authMode();
+      announce('');
+      reveal(document.querySelector('.auth-content'));
+    }
+    byId('logout-btn').onclick = () => {if (!busy) logout()};
+    const form = byId('auth-form');
+    const email = byId('email');
+    // Keep the hint visible even when the browser opens its saved-login menu.
+    email.oninvalid = event => {
+      event.preventDefault();
+      email.setAttribute('aria-invalid','true');
+      announce(t('Enter a full email address, for example user@hosting.test.',
+                 'Введите полный адрес почты, например user@hosting.test.'),'error');
+      email.focus();
+    };
+    email.oninput = () => {
+      if (email.hasAttribute('aria-invalid')) {
+        email.removeAttribute('aria-invalid');
+        announce('');
+      }
+    };
+    function login(register) {
+      if (!form.reportValidity()) return;
+      const bytes = new TextEncoder().encode(byId('password').value).length;
+      if (bytes>72) return announce(t('Use at most 72 bytes for the password.','Пароль не должен превышать 72 байта.'),'error');
+      perform(async ()=>{
+        announce('');
+        const result = await api(register?'auth/register':'auth/login',Object.fromEntries(new FormData(form)));
+        token = result.access_token;
+        sessionStorage.setItem('token',token);
+        form.reset();
+        byId('password').type = 'password';
+        await enterApp();
+      },byId('btn-login'));
+    }
+    form.onsubmit = e => {e.preventDefault(); login(signup)};
+    byId('btn-register').onclick = () => {
+      if (busy) return;
+      // Preserve direct registration for visitors who already filled in both fields.
+      if (!signup && byId('email').value && byId('password').value) return login(true);
+      signup = !signup;
+      announce('');
+      authMode();
+      reveal(byId('auth-title'),0,signup?14:-14,0);
+      reveal(byId('auth-subtitle'),35,signup?14:-14,0);
+      reveal(form,55,0,9);
+      byId('email').focus();
+    };
+    async function enterApp() {
+      const user = await api('auth/me');
+      byId('admin-link').hidden = !user.permissions.includes('rbac.manage');
+      byId('auth-section').hidden = true;
+      byId('app-section').hidden = false;
+      reveal(document.querySelector('.bar'),0,0,-10);
+      byId('user-info').textContent = user.email;
+      byId('user-info').title = user.email;
+      await openPage(byId('admin-link').hidden?'plans':'admin');
+    }
+    function page(name) {
+      const previous = document.querySelector('nav [aria-current]');
+      const next = document.querySelector('[data-page="'+(name==='order'?'plans':name)+'"]');
+      const dx = previous ? previous.offsetLeft-next.offsetLeft : 0;
+      if (next!==previous) {
+        next.style.setProperty('--from-x',dx+'px');
+        next.style.setProperty('--from-width',previous ? previous.offsetWidth/next.offsetWidth : 0);
+        previous?.removeAttribute('aria-current');
+        next.setAttribute('aria-current','page');
+      }
+      currentPage = name;
+      for(const section of all('[id^="page-"]')) section.hidden = section.id !== 'page-'+name;
+      window.scrollTo(0,0);
+      if (name==='order') {
+        reveal(byId('page-order'),0,16,0);
+        assemble(byId('order-details').querySelector('.mini'));
+      } else {
+        reveal(byId('page-'+name).querySelector('.page-title'),0,-18*Math.sign(dx),8);
+      }
+    }
+    async function openPage(name) {
+      announce('');
+      page(name);
+      if (name==='plans') {
+        if (!plans.length) plans = await api('products/plans');
+        renderPlans();
+        revealCards('.plan-card');
+      }
+      if (name==='servers') {
+        servers = await api('servers/');
+        renderServers();
+        revealCards('#servers-container>.box');
+      }
+      if (name==='admin') {
+        await access();
+        revealCards('.access-grid>.box');
+      }
+    }
+    for(const button of all('[data-page]')) button.onclick = () => perform(()=>openPage(button.dataset.page));
+    byId('back-plans').onclick = () => perform(()=>openPage('plans'));
+    byId('reload').onclick = e => perform(async ()=>{
+      announce('');
+      servers = await api('servers/');
+      renderServers();
+      reveal(byId('servers-container'),0,0,6);
+    },e.currentTarget);
+    function money(value) {
+      return '$'+Number(value).toLocaleString('en-US',{maximumFractionDigits:2});
+    }
+    function planHeading(plan,withPrice) {
+      const row = el('div',null,'row');
+      const name = el('div');
+      name.append(el('h3',plan.name));
+      if (withPrice) {
+        const price = el('div',null,'price');
+        price.append(el('strong',money(plan.price_monthly)),t('/ month','/ месяц'));
+        name.append(price);
+      } else {
+        name.append(el('p',t('Order #','Заказ № ')+order.id+' · VPS #'+order.server_id,'subtle'));
+      }
+      row.append(name,mini(plans.findIndex(p=>p.id===plan.id)+1));
+      return row;
+    }
+    function specifications(plan) {
+      const list = el('dl',null,'specs');
+      const unit = t(' GB',' ГБ');
+      for (const [symbol,label,value] of [
+        ['cpu',t('Processor','Процессор'),plan.cpu+' vCPU'],
+        ['ram',t('Memory','Память'),(plan.ram_mb/1024)+unit],
+        ['disk-icon',t('Disk space','Диск'),plan.disk_gb+unit]
+      ]) {
+        const row = el('div',null,'spec');
+        const term = el('dt',label,'row');
+        term.prepend(icon(symbol));
+        row.append(term,el('dd',value));
+        list.append(row);
+      }
+      return list;
+    }
+    function renderPlans() {
+      byId('plans-container').replaceChildren(...plans.map(plan=>{
+        const card = el('article',null,'box plan-card');
+        card.append(planHeading(plan,true),specifications(plan),action(t('Order','Заказать'), async ()=>{
+          if (selectedPlan!==plan || !order) order = await api('products/order',{plan_id:plan.id});
+          selectedPlan = plan;
+          announce('');
+          renderOrder();
+          page('order');
+        }));
+        return card;
+      }));
+    }
+    function renderOrder() {
+      const total = el('div',t('Total due today','К оплате'),'total');
+      total.append(el('strong',money(order.amount)));
+      byId('order-details').replaceChildren(planHeading(selectedPlan,false), specifications(selectedPlan), total);
+    }
+    byId('btn-pay').onclick = e => perform(async ()=>{
+      await api('payment/pay',{order_id:order.id});
+      const {id,server_id} = order;
+      order = null;
+      announce('');
+      page('servers');
+      const pending = el('div',null,'box empty installing');
+      pending.append(mini(3),el('h3',t('Setting up your VPS','Подготовка VPS')),
+        el('p',t('Order #'+id+' paid. Installing the operating system…','Заказ № '+id+' оплачен. Устанавливаем систему…'),'subtle'),el('span',null,'progress'));
+      byId('servers-container').replaceChildren(pending);
+      reveal(pending);
+      byId('reload').disabled = true;
+      servers = [];
+      try {
+        servers = await api('servers/?wait_for='+server_id);
+        const ready = servers.some(s=>s.id===server_id && s.status==='active');
+        announce(ready ? t('Order #'+id+' complete. Your VPS is ready.','Заказ № '+id+' выполнен. VPS готов к работе.') :
+          t('Order #'+id+' paid. Refresh to check progress.','Заказ № '+id+' оплачен. Обновите список для проверки.'),ready?'success':'info');
+        renderServers(server_id);
+        revealCards('#servers-container>.box');
+      } catch (error) {
+        pending.replaceChildren(el('p',t('Payment received. Refresh the server list to check setup.','Оплата прошла. Обновите список серверов для проверки.')));
+        throw error;
+      } finally { byId('reload').disabled = false; }
+    },e.currentTarget);
 
-        function notify(containerId, msg, type = 'info') {
-            const el = document.getElementById(containerId);
-            el.innerHTML = `<div class="notification ${type}">${msg}</div>`;
-            setTimeout(() => el.innerHTML = '', 5000);
+    function renderServers(changedId) {
+      const root = byId('servers-container');
+      if (!servers.length) {
+        const empty = el('div',null,'empty box');
+        empty.append(mini(1),el('h3',t('No servers yet','Серверов пока нет')),
+          el('p',t('Choose a plan to set up your first VPS.','Выберите тариф для первого VPS.'),'subtle'),
+          action(t('View plans','Посмотреть тарифы'),()=>openPage('plans')));
+        root.replaceChildren(empty);
+        return;
+      }
+      const statuses = {active:'Активен',stopped:'Остановлен',pending:'Ожидает оплаты',provisioning:'Установка',restarting:'Перезагрузка'};
+      root.replaceChildren(...servers.map(s=>{
+        const item = el('article',null,'box server');
+        item.dataset.id = s.id;
+        const details = el('div',null,'server-details');
+        const identity = el('div',null,'row');
+        const title = el('div');
+        title.append(el('small','VPS #'+s.id),el('h3',s.hostname||t('New server','Новый сервер')));
+        identity.append(mini(s.status==='active'?3:1), title);
+        details.append(identity);
+        for (const [key,value] of [[t('IP address','IP-адрес'),s.ip_address],[t('Operating system','Операционная система'),s.os]]) {
+          const field = el('dl');
+          field.append(el('dt',key,'subtle'),el('dd',value||t('Not assigned','Не назначен')));
+          details.append(field);
         }
-
-        document.getElementById('auth-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            await doLogin();
-        });
-
-        document.getElementById('btn-register').addEventListener('click', async () => {
-            await doRegister();
-        });
-
-        async function doLogin() {
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            try {
-                const res = await fetch(`${API_BASE}/api/auth/login`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, password })
-                });
-                const data = await res.json();
-                if (!res.ok) throw new Error(data.detail || 'Login failed');
-                token = data.access_token;
-                localStorage.setItem('jwt_token', token);
-                enterApp();
-            } catch (err) {
-                notify('notification-auth', err.message, 'error');
-            }
+        details.append(el('span',ru ? statuses[s.status] || s.status : s.status,'status status-'+s.status));
+        const actions = el('div',null,'server-actions');
+        const active = s.status==='active';
+        for(const [label,command,symbol,enabled] of [
+          [t('Reboot','Перезагрузить'),'reboot','refresh',active],
+          active ? [t('Stop','Остановить'),'stop','stop',true] : [t('Start','Запустить'),'start','start',s.status==='stopped'],
+          [t('Reset password','Сбросить пароль'),'reset-password','lock',!!s.ip_address]
+        ]) {
+          actions.append(action(label,async ()=>{
+            const reply = await api('servers/'+s.id+'/'+command,undefined,'POST');
+            s.status = reply.status;
+            renderServers(s.id);
+            if (reply.new_password) {
+              announce(t('New password (visible for 30 seconds): ','Новый пароль виден 30 секунд. ')+reply.new_password,'success');
+              timer = setTimeout(()=>announce(''),30000);
+            } else announce(t(reply.message,'VPS #'+s.id+' · '+statuses[s.status]),'success');
+          },symbol,enabled));
         }
-
-        async function doRegister() {
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            try {
-                const res = await fetch(`${API_BASE}/api/auth/register`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, password })
-                });
-                const data = await res.json();
-                if (!res.ok) throw new Error(data.detail || 'Registration failed');
-                token = data.access_token;
-                localStorage.setItem('jwt_token', token);
-                notify('notification-auth', 'Registration successful!', 'success');
-                enterApp();
-            } catch (err) {
-                notify('notification-auth', err.message, 'error');
-            }
-        }
-
-        function logout() {
-            token = null;
-            localStorage.removeItem('jwt_token');
-            document.getElementById('auth-section').classList.remove('hidden');
-            document.getElementById('app-section').classList.add('hidden');
-            if (pollInterval) { clearInterval(pollInterval); pollInterval = null; }
-        }
-
-        async function enterApp() {
-            document.getElementById('auth-section').classList.add('hidden');
-            document.getElementById('app-section').classList.remove('hidden');
-            // Load user info
-            try {
-                const res = await fetch(`${API_BASE}/api/auth/me`, { headers: authHeaders() });
-                const user = await res.json();
-                if (res.ok) {
-                    document.getElementById('user-info').textContent = `Logged in as: ${user.email}`;
-                }
-            } catch (e) {}
-            showPage('plans');
-        }
-
-        // ==================== PAGES ====================
-        function showPage(page) {
-            document.getElementById('page-plans').classList.add('hidden');
-            document.getElementById('page-order').classList.add('hidden');
-            document.getElementById('page-servers').classList.add('hidden');
-            document.getElementById(`page-${page}`).classList.remove('hidden');
-            if (pollInterval) { clearInterval(pollInterval); pollInterval = null; }
-
-            if (page === 'plans') loadPlans();
-            if (page === 'servers') loadServers();
-        }
-
-        // ==================== PLANS ====================
-        async function loadPlans() {
-            try {
-                const res = await fetch(`${API_BASE}/api/products/plans`);
-                const plans = await res.json();
-                const container = document.getElementById('plans-container');
-                container.innerHTML = plans.map(p => `
-                    <article class="plan-card">
-                        <h3>${p.name}</h3>
-                        <div class="specs">
-                            <div>🔲 ${p.cpu} vCPU</div>
-                            <div>🧠 ${p.ram_mb} MB RAM</div>
-                            <div>💾 ${p.disk_gb} GB Disk</div>
-                        </div>
-                        <div class="price">$${p.price_monthly}/mo</div>
-                        <br>
-                        <button onclick="orderPlan(${p.id}, '${p.name}', ${p.price_monthly})">Order</button>
-                    </article>
-                `).join('');
-            } catch (err) {
-                notify('notification-app', 'Failed to load plans', 'error');
-            }
-        }
-
-        // ==================== ORDER ====================
-        async function orderPlan(planId, planName, price) {
-            try {
-                const res = await fetch(`${API_BASE}/api/products/order`, {
-                    method: 'POST',
-                    headers: authHeaders(),
-                    body: JSON.stringify({ plan_id: planId })
-                });
-                const order = await res.json();
-                if (!res.ok) throw new Error(order.detail || 'Order failed');
-
-                currentOrderId = order.id;
-                currentServerId = order.server_id;
-
-                document.getElementById('order-details').innerHTML = `
-                    <p><strong>Plan:</strong> ${planName}</p>
-                    <p><strong>Amount:</strong> $${price}</p>
-                    <p><strong>Order ID:</strong> ${order.id}</p>
-                    <p><strong>Server ID:</strong> ${order.server_id}</p>
-                    <p><strong>Status:</strong> <span class="status-badge status-pending">Pending Payment</span></p>
-                `;
-
-                document.getElementById('btn-pay').classList.remove('hidden');
-                showPage('order');
-            } catch (err) {
-                notify('notification-app', err.message, 'error');
-            }
-        }
-
-        async function payOrder() {
-            try {
-                const res = await fetch(`${API_BASE}/api/payment/pay`, {
-                    method: 'POST',
-                    headers: authHeaders(),
-                    body: JSON.stringify({ order_id: currentOrderId })
-                });
-                const data = await res.json();
-                if (!res.ok) throw new Error(data.detail || 'Payment failed');
-
-                document.getElementById('btn-pay').classList.add('hidden');
-                document.getElementById('order-details').innerHTML += `
-                    <p>✅ Payment successful! Server is being provisioned...</p>
-                    <p><span class="status-badge status-provisioning">Provisioning...</span></p>
-                `;
-
-                // Poll for server status
-                pollInterval = setInterval(async () => {
-                    const srvRes = await fetch(`${API_BASE}/api/servers/`, { headers: authHeaders() });
-                    const servers = await srvRes.json();
-                    const server = servers.find(s => s.id === currentServerId);
-                    if (server && server.status === 'active') {
-                        clearInterval(pollInterval);
-                        pollInterval = null;
-                        document.getElementById('order-details').innerHTML += `
-                            <p>🎉 Server is ready!</p>
-                            <p><strong>Hostname:</strong> ${server.hostname}</p>
-                            <p><strong>IP:</strong> ${server.ip_address}</p>
-                            <p><span class="status-badge status-active">Active</span></p>
-                        `;
-                        notify('notification-app', 'Server provisioned successfully!', 'success');
-                    }
-                }, 2000);
-
-            } catch (err) {
-                notify('notification-app', err.message, 'error');
-            }
-        }
-
-        // ==================== SERVERS ====================
-        async function loadServers() {
-            try {
-                const res = await fetch(`${API_BASE}/api/servers/`, { headers: authHeaders() });
-                const servers = await res.json();
-                const container = document.getElementById('servers-container');
-
-                if (servers.length === 0) {
-                    container.innerHTML = '<p>No servers yet. Go to Plans to order one!</p>';
-                    return;
-                }
-
-                container.innerHTML = `
-                    <table role="grid">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Hostname</th>
-                                <th>IP Address</th>
-                                <th>OS</th>
-                                <th>Status</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${servers.map(s => `
-                                <tr>
-                                    <td>${s.id}</td>
-                                    <td>${s.hostname || '—'}</td>
-                                    <td>${s.ip_address || '—'}</td>
-                                    <td>${s.os}</td>
-                                    <td><span class="status-badge status-${s.status}">${s.status}</span></td>
-                                    <td>
-                                        <div class="btn-group">
-                                            <button onclick="serverAction(${s.id}, 'reboot')" ${s.status !== 'active' ? 'disabled' : ''}>🔄 Reboot</button>
-                                            <button onclick="serverAction(${s.id}, 'stop')" ${s.status !== 'active' ? 'disabled' : ''}>⏹️ Stop</button>
-                                            <button onclick="serverAction(${s.id}, 'start')" ${s.status !== 'stopped' ? 'disabled' : ''}>▶️ Start</button>
-                                            <button onclick="serverAction(${s.id}, 'reset-password')" class="secondary">🔑 Reset PW</button>
-                                        </div>
-                                    </td>
-                                </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
-                `;
-            } catch (err) {
-                notify('notification-app', 'Failed to load servers', 'error');
-            }
-        }
-
-        async function serverAction(serverId, action) {
-            try {
-                const res = await fetch(`${API_BASE}/api/servers/${serverId}/${action}`, {
-                    method: 'POST',
-                    headers: authHeaders()
-                });
-                const data = await res.json();
-                if (!res.ok) throw new Error(data.detail || 'Action failed');
-                notify('notification-app', data.message, 'success');
-                // Reload after a brief delay (for reboot to finish)
-                setTimeout(() => loadServers(), action === 'reboot' ? 3000 : 500);
-            } catch (err) {
-                notify('notification-app', err.message, 'error');
-            }
-        }
-
-        // ==================== INIT ====================
-        if (token) {
-            enterApp();
-        }
-    </script>
+        item.append(details,actions);
+        return item;
+      }));
+      if (changedId!=null) {
+        const row = root.querySelector('[data-id="'+changedId+'"]');
+        if (!row) return;
+        play(row.querySelector('.status'),[{scale:'.84',opacity:.45},{scale:'1.05'},{scale:'1',opacity:1}],460);
+        assemble(row.querySelector('.mini'));
+      }
+    }
+    async function access() {
+      users = (await api('auth/admin/users')).filter(u=>u.role!=='admin');
+      roles = (await api('auth/admin/roles')).filter(r=>r.name!=='admin');
+      byId('users').replaceChildren(...users.map(u=>new Option(u.email,u.id)));
+      byId('roles').replaceChildren(...roles.map(r=>new Option(r.name,r.id)));
+      byId('assign').disabled = !users.length;
+      byId('users').onchange = () => {
+        if (users.length) byId('roles').value = users[byId('users').selectedIndex].role_id;
+        rights();
+      };
+      byId('users').onchange();
+    }
+    function rights() {
+      const role = roles[byId('roles').selectedIndex];
+      if (!role) return;
+      const fixed = role.name==='client';
+      byId('role-help').textContent = fixed ?
+        t('The default client role is read-only. Create a role to customize access.','Права роли client защищены. Создайте свою роль для настройки доступа.') :
+        t('Changes apply immediately to everyone with the role ','Изменения сразу действуют для всех с ролью ')+role.name+'.';
+      byId('rights').replaceChildren(...roles.find(r=>r.name==='client').permissions.map(code=>{
+        const label = el('label',code);
+        const box = el('input');
+        box.type = 'checkbox';
+        box.checked = role.permissions.includes(code);
+        box.disabled = fixed;
+        box.onchange = () => {
+          const grant = box.checked;
+          box.checked = !grant;
+          perform(async ()=>{
+            await api('auth/admin/roles/'+role.id+'/permissions/'+code,undefined,grant?'PUT':'DELETE');
+            box.checked = grant;
+            role.permissions = grant ? [...role.permissions,code] : role.permissions.filter(c=>c!==code);
+            announce(t('Permissions updated.','Права обновлены.'),'success');
+          },box);
+        };
+        label.append(box);
+        return label;
+      }));
+    }
+    byId('roles').onchange = rights;
+    byId('assign').onclick = e=>perform(async ()=>{
+      const user = users[byId('users').selectedIndex];
+      const role_id = Number(byId('roles').value);
+      await api('auth/admin/users/'+user.id+'/role',{role_id},'PUT');
+      user.role_id = role_id;
+      announce(t('Role assigned.','Роль назначена.'),'success');
+    },e.currentTarget);
+    byId('new-role').onsubmit = e=>{
+      e.preventDefault();
+      perform(async ()=>{
+        const name = byId('role-name').value;
+        const role = await api('auth/admin/roles',{name, permissions:[]});
+        roles.push({id:role.id,name,permissions:[]});
+        byId('roles').add(new Option(name,role.id,true,true));
+        rights();
+        e.target.reset();
+        announce(t('Role created. Select permissions before assigning it.','Роль создана. Выберите права перед назначением.'),'success');
+      },e.submitter);
+    };
+    translate();
+    if (token) perform(enterApp);
+    else reveal(document.querySelector('.auth-content'));
+  </script>
 </body>
 </html>

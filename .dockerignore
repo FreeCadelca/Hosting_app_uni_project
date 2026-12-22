@@ -1,0 +1,8 @@
+**
+!services/
+!services/common.py
+!services/*/
+!services/*/requirements.txt
+!services/*/Dockerfile
+!services/*/app/
+!services/*/app/*.py

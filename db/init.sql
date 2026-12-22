@@ -42,7 +42,11 @@ CREATE TABLE IF NOT EXISTS orders (
 );
 
 -- Pre-populate plans
-INSERT INTO plans (name, cpu, ram_mb, disk_gb, price_monthly) VALUES
+INSERT INTO plans (name, cpu, ram_mb, disk_gb, price_monthly)
+SELECT * FROM (VALUES
 ('VPS Basic', 1, 1024, 20, 5.00),
 ('VPS Standard', 2, 2048, 40, 10.00),
-('VPS Pro', 4, 4096, 80, 20.00);
+('VPS Pro', 4, 4096, 80, 20.00)) AS seed(name,cpu,ram_mb,disk_gb,price_monthly)
+WHERE NOT EXISTS (SELECT FROM plans p WHERE p.name=seed.name) ORDER BY seed.price_monthly;
+
+\ir rbac.sql

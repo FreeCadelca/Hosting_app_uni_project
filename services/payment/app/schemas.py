@@ -1,7 +1,7 @@
 from pydantic import BaseModel
 
 
-class PayRequest(BaseModel):
+class PayRequest(BaseModel, extra="forbid"):
     order_id: int
 
 

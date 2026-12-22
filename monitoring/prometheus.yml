@@ -1,0 +1,47 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+scrape_configs:
+  - job_name: prometheus
+    static_configs: [{targets: ['localhost:9090']}]
+  - job_name: linux
+    static_configs: [{targets: ['node:9100']}]
+  - job_name: postgres
+    static_configs: [{targets: ['pg-a-metrics:9187', 'pg-b-metrics:9187']}]
+  - job_name: redis
+    static_configs: [{targets: ['redis-metrics:9121']}]
+  - job_name: rabbitmq
+    static_configs: [{targets: ['rmq1:15692','rmq2:15692','rmq3:15692']}]
+  - job_name: haproxy
+    static_configs: [{targets: ['haproxy:8405']}]
+  - job_name: nginx
+    static_configs: [{targets: ['edge-metrics:9113']}]
+  - job_name: grafana
+    static_configs: [{targets: ['grafana:3000']}]
+  - job_name: fastapi
+    static_configs: [{targets: ['auth:9101','payment:9101','management:9101','provisioning:9101']}]
+  - job_name: product
+    dns_sd_configs:
+      - names: [product-headless.hosting.svc.cluster.local]
+        type: A
+        port: 9101
+        refresh_interval: 5s
+  - job_name: apiserver
+    scheme: https
+    bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+    tls_config:
+      ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+    static_configs: [{targets: ['NODE_IP:6443']}]
+  - job_name: kubelet
+    scheme: https
+    bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+    tls_config:
+      ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+    static_configs: [{targets: ['NODE_IP:10250']}]
+  - job_name: cadvisor
+    metrics_path: /metrics/cadvisor
+    scheme: https
+    bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+    tls_config:
+      ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+    static_configs: [{targets: ['NODE_IP:10250']}]
